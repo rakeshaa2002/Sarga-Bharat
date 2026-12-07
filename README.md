@@ -68,7 +68,7 @@ deploying, submit `/sitemap.xml` in Google Search Console (the verification file
 
 Addresses and page links are defined in `src/lib/routes.ts`; the routes in `src/App.tsx`.
 
-A floating WhatsApp button (bottom right) opens a chat with **+91 96325 56494** with a pre-filled greeting.
+A floating WhatsApp button (bottom right) opens a chat with **+91 84314 66700** with a pre-filled greeting.
 
 ```
 src/
@@ -107,7 +107,7 @@ public/
 **Content accuracy rule:** product, solution and technology names are the company's own list. The one-line
 descriptions of bearing types and technologies are general engineering definitions. Don't add years in business,
 certifications, customer names, statistics, prices or specifications until the company has confirmed them. The
-phone number and email address were carried over from an earlier version of this site; confirm them before launch.
+GST details and certificate (`public/documents/`) come from the company's GST REG-06 of 27 November 2026.
 
 ## Search
 
@@ -121,7 +121,7 @@ The form validates on the client: required fields, email format, a phone number 
 message length. It shows inline errors, moves focus to the first invalid field, and announces a summary to screen
 readers. Every "Enquire" link pre-selects the matching bearing, solution or technology.
 
-**Submissions go to WhatsApp.** A valid submission opens a WhatsApp chat with +91 96325 56494 in a new tab, with
+**Submissions go to WhatsApp.** A valid submission opens a WhatsApp chat with +91 84314 66700 in a new tab, with
 every field already written into the message; the visitor presses Send in WhatsApp to deliver it. On phones this
 opens the WhatsApp app, on computers WhatsApp Web or the desktop app. If the browser blocks the new tab, the
 confirmation panel offers an "Open WhatsApp" button instead. The message format is set by `enquiryMessage()` in

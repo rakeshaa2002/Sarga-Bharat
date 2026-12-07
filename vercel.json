@@ -3,6 +3,9 @@
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "trailingSlash": false,
+  "headers": [
+    { "source": "/documents/(.*)", "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }] }
+  ],
   "redirects": [
     { "source": "/solutions", "destination": "/solutions/automotive", "permanent": false }
   ]

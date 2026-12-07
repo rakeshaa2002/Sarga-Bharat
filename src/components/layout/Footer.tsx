@@ -97,6 +97,12 @@ export function Footer() {
                 {company.email.display}
               </a>
             </li>
+            <li className="text-[13px] text-steel-400">
+              <span className="block">GSTIN: {company.gst.number}</span>
+              <ExternalLink href={company.gst.certificateUrl} className="mt-1 text-cyan-400 hover:text-white">
+                GST certificate
+              </ExternalLink>
+            </li>
           </ul>
         </div>
       </Container>

@@ -4,6 +4,7 @@ import { About } from '../components/sections/About'
 import { BearingRange } from '../components/sections/BearingRange'
 import { Contact } from '../components/sections/Contact'
 import { CtaBand } from '../components/sections/CtaBand'
+import { GstRegistration } from '../components/sections/GstRegistration'
 import { Hero } from '../components/sections/Hero'
 import { SectorsPreview } from '../components/sections/SectorsPreview'
 import { Solutions } from '../components/sections/Solutions'
@@ -97,6 +98,7 @@ export function ContactPage() {
         crumbs={[{ label: 'Contact' }]}
       />
       <Contact />
+      <GstRegistration />
     </>
   )
 }

@@ -81,7 +81,7 @@ export const pages: PageMeta[] = [
     path: routes.contact,
     title: 'Contact a Bearing Supplier in Bengaluru | Request a Quote | Sarga Bharath',
     description:
-      'Request a bearing quote from Sarga Bharath Industries, Bengaluru. Call or WhatsApp +91 96325 56494; we supply bearings to customers across India.',
+      'Request a bearing quote from Sarga Bharath Industries, Bengaluru. Call or WhatsApp +91 84314 66700; we supply bearings to customers across India.',
     crumbs: [{ name: 'Contact', path: routes.contact }],
   },
 ]

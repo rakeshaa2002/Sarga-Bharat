@@ -1,4 +1,4 @@
-import { Mail, MapPin, Phone, type LucideIcon } from 'lucide-react'
+import { Mail, MapPin, Phone, ReceiptText, type LucideIcon } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { company, whatsappLink } from '../../data/company'
 import { EnquiryForm } from '../contact/EnquiryForm'
@@ -62,6 +62,10 @@ export function Contact() {
                   </ExternalLink>
                 </Detail>
               ))}
+              <Detail icon={ReceiptText} term="GST registration">
+                <span className="block text-sm font-semibold text-white">GSTIN: {company.gst.number}</span>
+                <span className="block text-[13px] text-steel-300">Registered trade name: {company.gst.tradeName}</span>
+              </Detail>
             </dl>
           </div>
 
