@@ -2,8 +2,7 @@
  * Company information shown across the site.
  *
  * Name, monogram and taglines come from the Sarga Bharath Industries logo. The bearing portfolio
- * is in bearings.ts. Phone and email were carried over from an earlier version of this site and should be
- * confirmed before launch. Do not add claims (years in
+ * is in bearings.ts. Do not add claims (years in
  * business, certifications, customer names, statistics) unless they have been confirmed by the company.
  */
 
@@ -30,21 +29,32 @@ export const company = {
       title: 'Office (Bengaluru)',
       city: 'Bengaluru',
       lines: [
-        '19th Cross, Chikkabidarakallu',
-        'Nagasandra',
+        'No. 20/2, V Revanna Building',
+        'Tumkur Road, Renuka Devi Temple',
+        'Chikkabidrakallu, Nagasandra',
         'Bengaluru 560073, Karnataka, India',
       ],
-      mapUrl: 'https://maps.google.com/?q=19th+Cross+Chikkabidarakallu+Nagasandra+Bengaluru+560073',
+      mapUrl: 'https://maps.google.com/?q=Renuka+Devi+Temple+Tumkur+Road+Chikkabidrakallu+Nagasandra+Bengaluru+560073',
     },
   ],
+  /** from the GST registration certificate (Form GST REG-06, issued 27/11/2026), as is the office address */
+  gst: {
+    number: '29IJRPR9988G1ZN',
+    tradeName: 'Sarga Bharat Industries',
+    legalName: 'E Ramanna',
+    constitution: 'Proprietorship',
+    type: 'Regular',
+    issued: '27 November 2026',
+    certificateUrl: '/documents/gst-registration-certificate.pdf',
+  },
   phone: {
-    display: '+91 96325 56494',
-    href: 'tel:+919632556494',
+    display: '+91 84314 66700',
+    href: 'tel:+918431466700',
   },
   whatsapp: {
-    display: '+91 96325 56494',
+    display: '+91 84314 66700',
     /** international format without "+" or spaces, as wa.me expects */
-    number: '919632556494',
+    number: '918431466700',
   },
 } as const
 
