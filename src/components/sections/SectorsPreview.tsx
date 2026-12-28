@@ -17,8 +17,9 @@ export function SectorsPreview() {
         <Reveal>
           <SectionHeading
             id="sectors-title"
-            title="Application Solutions"
-            subtitle="Bearing solutions for automotive and industrial customers across India."
+            eyebrow="Bearing solutions"
+            title="Bearings by Application"
+            subtitle="Bearing solutions organised around automotive and industrial duty, for customers across India."
           />
         </Reveal>
         <m.ul {...inViewStagger} className="mt-12 grid gap-6 md:grid-cols-2">

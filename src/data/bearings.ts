@@ -10,7 +10,8 @@ import {
 import type { BearingSectionKey } from './bearing-sections'
 
 /*
- * Sarga Bharath Industries bearing portfolio.
+ * Sarga Bharath Industries bearing portfolio. The bearings are supplied from NBC, of which the company is
+ * an authorised distributor (see catalogue.ts for the brochure's bearing page).
  * Product, solution and technology names are the company's own list. The one-line descriptions of
  * each bearing type are general engineering definitions, not performance claims.
  */
@@ -251,12 +252,4 @@ export const technologies: BearingTechnology[] = [
     summary: 'Designs matched to demanding speed, temperature or load conditions of a particular application.',
     icon: Zap,
   },
-]
-
-/** Everything a visitor can ask about, grouped as on the enquiry form. */
-export const enquiryGroups = [
-  { group: 'Bearing products', options: bearingProducts.map((b) => b.name) },
-  ...solutionSectors.map((s) => ({ group: s.title, options: s.items })),
-  { group: 'Specialised bearing technologies', options: technologies.map((t) => t.name) },
-  { group: 'Other', options: ['Custom or replacement bearing', 'Other / not sure yet'] },
 ]

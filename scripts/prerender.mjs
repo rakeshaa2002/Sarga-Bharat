@@ -1,5 +1,6 @@
 // Build-time pre-rendering: writes a static HTML file for every page, with its own title, description,
-// canonical address, social-sharing tags and breadcrumb structured data, plus sitemap.xml.
+// keywords, canonical and hreflang addresses, social-sharing tags and structured data (breadcrumbs, plus
+// whatever the page lists in seo.ts: FAQ, item list, service), and sitemap.xml.
 // Runs after `vite build` (client) and `vite build --ssr src/entry-server.tsx --outDir dist-ssr`.
 import fs from 'node:fs'
 import path from 'node:path'
@@ -11,6 +12,8 @@ const { render, pages, metaFor, SITE_URL } = await import(pathToFileURL(path.joi
 
 const template = fs.readFileSync(path.join(dist, 'index.html'), 'utf8')
 const escape = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;')
+// JSON inside a <script> element must not contain "</script>" or "<!--"
+const jsonLd = (data) => `  <script type="application/ld+json">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>\n`
 
 // Replacement is a string where $1/$2 refer to capture groups; dynamic content is inserted literally.
 function replaceOrFail(html, pattern, replacement, what) {
@@ -18,6 +21,10 @@ function replaceOrFail(html, pattern, replacement, what) {
   if (!found) throw new Error(`prerender: ${what} not found in index.html`)
   return html.replace(pattern, (_m, ...groups) => replacement.replace(/\$(\d)/g, (_x, n) => groups[n - 1] ?? ''))
 }
+
+// The NBC tool pages load their own code before starting (see main.tsx); naming the file here lets it download early
+const toolCode = fs.readdirSync(path.join(dist, 'assets')).find((f) => /^NbcToolPage-.*\.js$/.test(f))
+if (!toolCode) throw new Error('prerender: the NBC tool page code was not found in dist/assets')
 
 function pageHtml(urlPath, meta) {
   const url = SITE_URL + (urlPath === '/' ? '/' : urlPath)
@@ -28,6 +35,11 @@ function pageHtml(urlPath, meta) {
   html = replaceOrFail(html, /(<meta\s+property="og:description"\s+content=")[^"]*(")/, `$1${escape(meta.description)}$2`, 'og:description')
   html = replaceOrFail(html, /(<meta property="og:url" content=")[^"]*(")/, `$1${url}$2`, 'og:url')
   html = replaceOrFail(html, /(<link rel="canonical" href=")[^"]*(")/, `$1${url}$2`, 'canonical')
+  html = replaceOrFail(html, /(<link rel="alternate" hreflang="[^"]+" href=")[^"]*(")/g, `$1${url}$2`, 'hreflang links')
+  if (meta.keywords?.length) {
+    html = replaceOrFail(html, /(<meta name="keywords" content=")[^"]*(")/, `$1${escape(meta.keywords.join(', '))}$2`, 'meta keywords')
+  }
+  const structured = [...(meta.jsonLd ?? [])]
   if (meta.crumbs?.length) {
     const items = [{ name: 'Home', path: '/' }, ...meta.crumbs].map((c, i) => ({
       '@type': 'ListItem',
@@ -35,8 +47,11 @@ function pageHtml(urlPath, meta) {
       name: c.name,
       item: SITE_URL + c.path,
     }))
-    const breadcrumbs = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: items }
-    html = html.replace('</head>', `  <script type="application/ld+json">${JSON.stringify(breadcrumbs)}</script>\n  </head>`)
+    structured.unshift({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: items })
+  }
+  if (structured.length) html = html.replace('</head>', `${structured.map(jsonLd).join('')}  </head>`)
+  if (urlPath.startsWith('/products/nbc-bearings/')) {
+    html = html.replace('</head>', `  <link rel="modulepreload" crossorigin href="/assets/${toolCode}">\n  </head>`)
   }
   return replaceOrFail(html, '<div id="root"></div>', `<div id="root">${render(urlPath)}</div>`, 'root element')
 }
@@ -58,7 +73,7 @@ const today = new Date().toISOString().slice(0, 10)
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${pages
-  .map((p) => `  <url><loc>${SITE_URL}${p.path === '/' ? '/' : p.path}</loc><lastmod>${today}</lastmod><priority>${p.path === '/' ? '1.0' : p.path.split('/').length > 2 ? '0.7' : '0.8'}</priority></url>`)
+  .map((p) => `  <url><loc>${SITE_URL}${p.path === '/' ? '/' : p.path}</loc><lastmod>${today}</lastmod><priority>${(p.priority ?? (p.path === '/' ? 1 : p.path.split('/').length > 2 ? 0.7 : 0.8)).toFixed(1)}</priority></url>`)
   .join('\n')}
 </urlset>
 `

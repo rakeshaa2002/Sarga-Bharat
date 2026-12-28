@@ -1,65 +1,66 @@
 import { m } from 'framer-motion'
-import { Globe2, Handshake, Layers, Target } from 'lucide-react'
-import { company } from '../../data/company'
-import { Container } from '../ui/Container'
+import { company, credentials, strengths } from '../../data/company'
 import { inViewStagger, staggerItem } from '../../lib/motion'
+import { routes } from '../../lib/routes'
+import { ButtonLink } from '../ui/Button'
+import { Container } from '../ui/Container'
 import { Reveal } from '../ui/Reveal'
 
-// Drawn from the company's own vision, mission and values statements, and its bearing range.
-const benefits = [
-  {
-    icon: Layers,
-    title: 'Complete Bearing Range',
-    text: 'Ball, roller, thrust and multi-row bearings, plus specialised technologies, so one partner can cover an entire application.',
-  },
-  {
-    icon: Target,
-    title: 'Application-Led Solutions',
-    text: 'Solutions organised around automotive and industrial duty, starting from how and where the bearing will run.',
-  },
-  {
-    icon: Globe2,
-    title: 'Indian Roots, Global Reach',
-    text: 'Empowering Indian manufacturers and taking Indian excellence to the world, in the spirit of Make in India.',
-  },
-  {
-    icon: Handshake,
-    title: 'Trusted Partnerships',
-    text: 'Lasting relationships built on integrity, trust, quality and collective growth, creating value for every partner.',
-  },
-]
-
-export function WhyChooseUs() {
+/** "Our Strengths" and the four credentials from the company brochure. */
+export function WhyChooseUs({ aboutLink = true }: { aboutLink?: boolean }) {
   return (
-    <section id="why-choose-us" aria-labelledby="why-title" className="border-b border-steel-200 bg-white py-20 lg:py-24">
-      <Container className="grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:gap-16">
-        <Reveal>
-          <p className="text-sm font-semibold text-blue-700">Why {company.shortName}</p>
-          <h2
-            id="why-title"
-            className="mt-3 text-[2rem] leading-[1.1] font-bold tracking-[-0.015em] text-navy-900 sm:text-[2.5rem]"
-          >
-            Bearing Solutions with Indian Roots and Global Reach
-          </h2>
-          <p className="mt-4 text-base leading-relaxed text-steel-600">{company.philosophy}</p>
-          <p className="mt-6 flex items-center gap-3 text-sm font-semibold text-navy-900">
-            <span aria-hidden="true" className="size-2 rounded-full bg-[#138808]" />
-            Office in {company.location}
-          </p>
-        </Reveal>
+    <section id="why-choose-us" aria-labelledby="why-title" className="on-dark relative overflow-hidden bg-navy-900 py-20 text-white lg:py-28">
+      <div aria-hidden="true" className="blueprint-grid pointer-events-none absolute inset-0 opacity-60" />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-48 -right-32 size-[560px] rounded-full bg-[radial-gradient(closest-side,rgb(245_138_60/0.12),transparent)]"
+      />
+      <Container className="relative">
+        <div className="grid items-start gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
+          <Reveal className="lg:sticky lg:top-28">
+            <p className="eyebrow">Our strengths</p>
+            <h2 id="why-title" className="mt-4 text-[2rem] leading-[1.1] font-bold tracking-[-0.015em] sm:text-[2.6rem]">
+              {company.promise}
+            </h2>
+            <p className="mt-5 max-w-md text-base leading-relaxed text-steel-300 sm:text-lg">{company.profile[1]}</p>
+            <p className="mt-6 text-lg font-semibold text-orange-400 italic">{company.philosophy}</p>
+            {aboutLink && (
+              <div className="mt-8">
+                <ButtonLink to={routes.about} variant="outline-light" size="lg">
+                  About the Company
+                </ButtonLink>
+              </div>
+            )}
+          </Reveal>
 
-        <m.ul {...inViewStagger} className="grid gap-4 sm:grid-cols-2">
-          {benefits.map(({ icon: Icon, title, text }) => (
-            <m.li
-              key={title}
-              variants={staggerItem}
-              className="group rounded-lg border border-steel-200 bg-steel-50 p-6 transition-[border-color,background-color,translate] duration-300 hover:-translate-y-1 hover:border-blue-600/50 hover:bg-white"
-            >
-              <span className="grid size-11 place-items-center rounded-md bg-white text-blue-700 ring-1 ring-steel-200 transition-colors group-hover:bg-blue-700 group-hover:text-white">
-                <Icon aria-hidden="true" className="size-5" strokeWidth={1.75} />
+          <m.ul {...inViewStagger} className="grid gap-4 sm:grid-cols-2">
+            {strengths.map(({ icon: Icon, title, text }) => (
+              <m.li
+                key={title}
+                variants={staggerItem}
+                className="group rounded-lg border border-white/10 bg-white/[0.04] p-6 transition-[border-color,background-color,translate] duration-300 hover:-translate-y-1 hover:border-cyan-400/60 hover:bg-white/[0.08] sm:p-7"
+              >
+                <span className="grid size-12 place-items-center rounded-md bg-white/10 text-cyan-400 ring-1 ring-white/15 transition-colors duration-300 group-hover:bg-orange-600 group-hover:text-white group-hover:ring-orange-600">
+                  <Icon aria-hidden="true" className="size-6" strokeWidth={1.6} />
+                </span>
+                <h3 className="mt-5 text-lg font-bold text-white">{title}</h3>
+                <p className="mt-2 text-[15px] leading-relaxed text-steel-300">{text}</p>
+              </m.li>
+            ))}
+          </m.ul>
+        </div>
+
+        <m.ul
+          {...inViewStagger}
+          className="mt-14 grid gap-px overflow-hidden rounded-lg border border-white/10 bg-white/10 sm:grid-cols-2 lg:grid-cols-4"
+        >
+          {credentials.map(({ icon: Icon, title, text }) => (
+            <m.li key={title} variants={staggerItem} className="flex items-center gap-4 bg-navy-900 p-5 sm:p-6">
+              <Icon aria-hidden="true" className="size-8 shrink-0 text-orange-400" strokeWidth={1.5} />
+              <span>
+                <span className="block text-[15px] leading-snug font-bold text-white">{title}</span>
+                <span className="block text-[13px] leading-snug text-steel-300">{text}</span>
               </span>
-              <h3 className="mt-4 text-[17px] font-bold text-navy-900">{title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-steel-600">{text}</p>
             </m.li>
           ))}
         </m.ul>

@@ -21,12 +21,12 @@ export function WhatsAppButton() {
       initial={{ opacity: 0, scale: 0.6, y: 16 }}
       animate={{ opacity: 1, scale: 1, y: 0 }}
       transition={{ delay: 0.8, type: 'spring', stiffness: 260, damping: 20 }}
-      className="group fixed right-4 bottom-4 z-40 flex items-center gap-2.5 rounded-full bg-[#25d366] p-3.5 text-white shadow-[0_10px_30px_-8px_rgb(37_211_102/0.6)] transition-[padding,background-color] duration-300 hover:bg-[#1ebe5b] focus-visible:outline-offset-4 sm:right-6 sm:bottom-6 sm:hover:pr-5"
+      className="group fixed right-4 bottom-4 z-40 flex items-center rounded-full bg-[#25d366] p-3.5 text-white shadow-[0_10px_30px_-8px_rgb(37_211_102/0.6)] transition-[padding,background-color] duration-300 hover:bg-[#1ebe5b] focus-visible:outline-offset-4 sm:right-6 sm:bottom-6 sm:hover:pr-5"
     >
       <span aria-hidden="true" className="whatsapp-ping absolute inset-0 rounded-full bg-[#25d366] opacity-0" />
       <WhatsAppIcon className="relative size-7" />
       {/* navy rather than white text: white on WhatsApp green is only 2:1 */}
-      <span className="relative hidden max-w-0 overflow-hidden text-[15px] font-semibold whitespace-nowrap text-navy-950 transition-[max-width] duration-300 group-hover:max-w-[10rem] group-focus-visible:max-w-[10rem] sm:inline">
+      <span className="relative hidden max-w-0 overflow-hidden text-[15px] font-semibold whitespace-nowrap text-navy-950 transition-[max-width,margin] duration-300 group-hover:ml-2.5 group-hover:max-w-[10rem] group-focus-visible:ml-2.5 group-focus-visible:max-w-[10rem] sm:inline">
         Chat with us
       </span>
     </m.a>

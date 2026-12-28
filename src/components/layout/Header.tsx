@@ -3,12 +3,14 @@ import { ArrowRight, ChevronDown, Mail, MapPin, Menu, Phone, X } from 'lucide-re
 import { useCallback, useEffect, useId, useRef, useState, type MouseEvent, type ReactNode, type RefObject } from 'react'
 import { company, whatsappLink } from '../../data/company'
 import { Link, useLocation, useNavigate } from 'react-router'
+import { nbcTools } from '../../data/nbc'
 import { isActive, navigation, productMegaMenu, type NavItem } from '../../data/navigation'
 import { useScrolled } from '../../hooks/useScrolled'
 import { routes } from '../../lib/routes'
 import { BrandLogo } from '../ui/BrandLogo'
 import { ButtonLink } from '../ui/Button'
 import { Container } from '../ui/Container'
+import { ScrollProgress } from '../ui/ScrollProgress'
 import { WhatsAppIcon } from '../ui/WhatsAppButton'
 
 export function Header() {
@@ -72,6 +74,7 @@ export function Header() {
         </Container>
 
         <MobileMenu open={menuOpen} pathname={pathname} headerRef={headerRef} onClose={closeMenu} />
+        <ScrollProgress />
       </header>
     </>
   )
@@ -80,14 +83,14 @@ export function Header() {
 function UtilityBar() {
   return (
     <div className="on-dark hidden border-b border-navy-800 bg-navy-950 text-[13px] text-steel-300 md:block">
-      <Container className="flex h-9 items-center justify-between gap-6">
+      <Container className="flex h-9 items-center justify-between gap-6 whitespace-nowrap">
         <div className="flex items-center gap-4 text-xs font-medium tracking-wide text-steel-300">
           <span className="flex items-center gap-1.5 text-steel-200">
             <MapPin aria-hidden="true" className="size-3.5 text-cyan-400" />
             <span>Office: {company.location}</span>
           </span>
-          <span aria-hidden="true" className="h-3 w-px bg-white/20" />
-          <span className="hidden text-steel-400 lg:inline">Automotive &amp; Industrial Bearing Solutions</span>
+          <span aria-hidden="true" className="hidden h-3 w-px bg-white/20 lg:block" />
+          <span className="hidden text-steel-400 lg:inline">{company.strapline}</span>
         </div>
         <div className="flex items-center gap-5 text-xs">
           <a
@@ -242,46 +245,74 @@ function DesktopNavItem({ item, active }: { item: NavItem; active: boolean }) {
             transition={{ duration: 0.16, ease: 'easeOut' }}
             className="absolute inset-x-4 top-full z-50 pt-1 sm:inset-x-6 lg:inset-x-8"
           >
-            <div className="rounded-lg border border-steel-200 bg-white p-6 shadow-raised">
-              <div className="grid gap-6" style={{ gridTemplateColumns: `repeat(${productMegaMenu.length}, minmax(0, 1fr))` }}>
-                {productMegaMenu.map((group, gi) => (
+            <div className="max-h-[calc(100dvh-8.5rem)] overflow-y-auto rounded-lg border border-steel-200 bg-white p-6 shadow-raised">
+              <div className="grid gap-7" style={{ gridTemplateColumns: `repeat(${productMegaMenu.length}, minmax(0, 1fr))` }}>
+                {productMegaMenu.map((column, ci) => (
                   <m.div
-                    key={group.title}
+                    key={column[0].title}
                     initial={{ opacity: 0, y: 8 }}
                     animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.25, delay: gi * 0.04, ease: 'easeOut' }}
+                    transition={{ duration: 0.25, delay: ci * 0.04, ease: 'easeOut' }}
+                    className="space-y-5"
                   >
-                    <a
-                      href={group.href}
-                      onClick={(e) => go(e, group.href)}
-                      className="block border-b border-steel-200 pb-2 text-[13px] font-bold text-navy-900 transition-colors hover:text-blue-700"
-                    >
-                      {group.title}
-                    </a>
-                    <ul className="mt-2.5 space-y-0.5">
-                      {group.links.map((link) => (
-                        <li key={link.label}>
-                          <a
-                            href={link.href}
-                            onClick={(e) => go(e, link.href)}
-                            className="block rounded-sm px-1.5 py-1 text-[13px] leading-snug text-steel-600 transition-colors hover:bg-steel-50 hover:text-blue-700"
-                          >
-                            {link.label}
-                          </a>
-                        </li>
-                      ))}
-                    </ul>
+                    {column.map((group) => (
+                      <div key={group.title}>
+                        <a
+                          href={group.href}
+                          onClick={(e) => go(e, group.href)}
+                          className="group/title block border-b border-steel-200 pb-2 transition-colors hover:border-blue-700"
+                        >
+                          {group.eyebrow && <span className="block text-[11px] font-semibold tracking-wide text-orange-700 uppercase">{group.eyebrow}</span>}
+                          <span className="flex items-center justify-between gap-2 text-[14px] font-bold text-navy-900 group-hover/title:text-blue-700">
+                            {group.title}
+                            <ArrowRight aria-hidden="true" className="size-3.5 -translate-x-1 opacity-0 transition-[opacity,translate] duration-200 group-hover/title:translate-x-0 group-hover/title:opacity-100" />
+                          </span>
+                        </a>
+                        <ul className="mt-2 space-y-0.5">
+                          {group.links.map((link) => (
+                            <li key={link.label}>
+                              <a
+                                href={link.href}
+                                onClick={(e) => go(e, link.href)}
+                                className="block rounded-sm px-1.5 py-1 text-[13px] leading-snug text-steel-600 transition-colors hover:bg-steel-50 hover:text-blue-700"
+                              >
+                                {link.label}
+                              </a>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    ))}
                   </m.div>
                 ))}
               </div>
-              <div className="mt-5 flex items-center justify-between border-t border-steel-200 pt-4 text-sm">
+              <div className="mt-5 flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-t border-steel-200 pt-4 text-sm">
                 <a
                   href={routes.products}
                   onClick={(e) => go(e, routes.products)}
                   className="inline-flex items-center gap-1.5 font-semibold text-blue-700 hover:text-navy-900"
                 >
-                  Explore the bearing range <ArrowRight aria-hidden="true" className="size-4" />
+                  View all products <ArrowRight aria-hidden="true" className="size-4" />
                 </a>
+                <div className="flex flex-wrap items-center gap-x-1.5 gap-y-2">
+                  <span id={`${panelId}-tools`} className="mr-1.5 font-bold text-navy-900">
+                    Find an NBC bearing
+                  </span>
+                  <ul aria-labelledby={`${panelId}-tools`} className="flex flex-wrap items-center gap-1.5">
+                    {nbcTools.map(({ id, href, icon: Icon, name }) => (
+                      <li key={id}>
+                        <a
+                          href={href}
+                          onClick={(e) => go(e, href)}
+                          className="flex items-center gap-1.5 rounded-full border border-steel-200 bg-steel-50 px-3 py-1.5 text-[13px] leading-none font-semibold text-blue-700 transition-colors hover:border-blue-700 hover:bg-blue-50"
+                        >
+                          <Icon aria-hidden="true" className="size-3.5" strokeWidth={2} />
+                          {name}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
                 <a
                   href={whatsappLink()}
                   target="_blank"
@@ -289,7 +320,7 @@ function DesktopNavItem({ item, active }: { item: NavItem; active: boolean }) {
                   className="inline-flex items-center gap-2 font-semibold text-[#15803d] hover:text-[#166534]"
                 >
                   <WhatsAppIcon className="size-4" />
-                  Ask on WhatsApp: {company.whatsapp.display}
+                  Ask on WhatsApp
                   <span className="sr-only"> (opens in a new tab)</span>
                 </a>
               </div>
@@ -388,7 +419,7 @@ function MobileMenu({ open, pathname, headerRef, onClose }: MobileMenuProps) {
         >
           <div className="flex items-center justify-between gap-3 border-b border-steel-200 bg-steel-50 p-4 text-xs text-steel-600 sm:px-6">
             <span>Office: {company.location}</span>
-            <span className="font-semibold text-blue-700">{company.tagline}</span>
+            <span className="text-right font-semibold text-blue-700">{company.strapline}</span>
           </div>
           <nav aria-label="Main">
             <ul className="divide-y divide-steel-200 border-b border-steel-200 px-4 sm:px-6">

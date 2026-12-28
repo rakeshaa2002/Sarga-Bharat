@@ -48,7 +48,7 @@ export function validateField(field: EnquiryField, raw: string): string | undefi
       return undefined
     }
     case 'interest':
-      if (!value) return 'Select a product category, brand, or service.'
+      if (!value) return 'Select a product or service.'
       return undefined
     case 'quantity':
       // optional field

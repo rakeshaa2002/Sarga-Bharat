@@ -3,7 +3,7 @@ import { ChevronDown, CircleAlert, CircleCheck } from 'lucide-react'
 import { useEffect, useRef, useState, type ChangeEvent, type FormEvent, type ReactNode } from 'react'
 import { useEnquiry } from '../../context/enquiry-context'
 import { company } from '../../data/company'
-import { enquiryGroups } from '../../data/bearings'
+import { enquiryGroups } from '../../data/enquiry'
 import { submitEnquiry, type SubmitResult } from '../../lib/enquiry'
 import { Button } from '../ui/Button'
 import { WhatsAppIcon } from '../ui/WhatsAppButton'
@@ -27,11 +27,12 @@ export function EnquiryForm() {
   const [touched, setTouched] = useState<Partial<Record<EnquiryField, boolean>>>({})
   const [attempted, setAttempted] = useState(false)
   const [result, setResult] = useState<{ values: EnquiryValues; outcome: SubmitResult } | null>(null)
-  const [appliedRequest, setAppliedRequest] = useState(request.id)
+  // starts at 0, not at request.id: a request made on another page is already waiting when the form mounts
+  const [appliedRequest, setAppliedRequest] = useState(0)
   // after "Start a new enquiry", focus returns to the first field once the form has faded in
   const focusFirstField = useRef(false)
 
-  // "Enquire now" links elsewhere on the page pre-select the related product or service.
+  // "Enquire now" links across the site pre-select the related product or service.
   if (request.id !== appliedRequest) {
     setAppliedRequest(request.id)
     setValues((v) => ({
@@ -134,10 +135,10 @@ export function EnquiryForm() {
             <Field field="phone" label="Phone *" error={visibleError('phone')}>
               <input type="tel" autoComplete="tel" inputMode="tel" placeholder="+91" {...fieldProps('phone', 'h-11')} />
             </Field>
-            <Field field="interest" label="Bearing or Solution of Interest *" error={visibleError('interest')}>
+            <Field field="interest" label="Product or Service of Interest *" error={visibleError('interest')}>
               <div className="relative">
                 <select {...fieldProps('interest', 'h-11 cursor-pointer appearance-none pr-10 text-xs sm:text-sm')}>
-                  <option value="">Select a bearing, solution or technology</option>
+                  <option value="">Select a product or service</option>
                   {enquiryGroups.map((group) => (
                     <optgroup key={group.group} label={group.group}>
                       {group.options.map((option) => (
@@ -164,7 +165,7 @@ export function EnquiryForm() {
             <Field field="message" label="Requirement Details *" error={visibleError('message')} wide>
               <textarea
                 rows={4}
-                placeholder="Bearing number or size, application, operating speed, load or temperature"
+                placeholder="Part number or size, application, operating conditions, or a note on the drawing you will share"
                 {...fieldProps('message', 'resize-y py-2.5 leading-relaxed')}
               />
             </Field>

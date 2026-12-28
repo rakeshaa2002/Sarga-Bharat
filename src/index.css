@@ -7,7 +7,7 @@
  * blue      – industrial blue for links, icons and focus
  * cyan      – the logo's own cyan, used for technical line work on dark surfaces
  * steel     – cool greys for backgrounds, borders and secondary text
- * orange    – reserved for call-to-action buttons
+ * orange    – call-to-action buttons, and the accent on headings and section labels
  */
 @theme {
   --font-sans: 'Archivo Variable', 'Segoe UI', system-ui, -apple-system, sans-serif;
@@ -31,6 +31,7 @@
   --color-steel-600: #5a6878;
   --color-ink: #0f1d2e;
 
+  --color-orange-400: #f58a3c;
   --color-orange-500: #e0661b;
   --color-orange-600: #c84d0e;
   --color-orange-700: #a93f0a;
@@ -159,11 +160,124 @@
     animation: whatsapp-ping 2.4s cubic-bezier(0, 0, 0.2, 1) 1.2s 3;
   }
 
+  /* Section label with the slanted bar used on the brochure's section headings */
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.625rem;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-blue-700);
+  }
+  .eyebrow::before {
+    content: '';
+    width: 1.5rem;
+    height: 0.6rem;
+    background: var(--color-orange-500);
+    transform: skewX(-24deg);
+    border-radius: 1px;
+  }
+  .on-dark .eyebrow {
+    color: var(--color-cyan-400);
+  }
+
+  /* Faint drafting grid for navy surfaces */
+  .blueprint-grid {
+    background-image:
+      linear-gradient(to right, rgb(45 184 234 / 0.07) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(45 184 234 / 0.07) 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+
+  /* Product name ticker: the track holds two copies of the list and slides by one of them */
+  .marquee-track {
+    display: flex;
+    width: max-content;
+    animation: marquee 48s linear infinite;
+  }
+  .marquee:hover .marquee-track {
+    animation-play-state: paused;
+  }
+
+  /* Search results settle in when the search changes */
+  .fade-in {
+    animation: fade-in 260ms ease-out;
+  }
+
+  /* Slow vertical drift for badges that sit over photographs */
+  .float-slow {
+    animation: float-y 6s ease-in-out infinite;
+  }
+
+  /* Light sweep across a card when it is hovered */
+  .sheen {
+    position: relative;
+    overflow: hidden;
+  }
+  .sheen::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(105deg, transparent 40%, rgb(255 255 255 / 0.55) 50%, transparent 60%);
+    transform: translateX(-120%);
+    pointer-events: none;
+  }
+  .group:hover .sheen::after {
+    transform: translateX(120%);
+    transition: transform 900ms ease;
+  }
+
+  /*
+   * Moving parts of the mechanism drawings (MechanismArt). Durations are set per element with
+   * --d so that meshing parts stay in step: a rack advances one tooth in the time its pinion turns one tooth.
+   */
+  .mech-spin,
+  .mech-spin-rev {
+    transform-box: fill-box;
+    transform-origin: 50% 50%;
+    animation: bearing-spin var(--d, 8s) linear infinite;
+  }
+  .mech-spin-rev {
+    animation-direction: reverse;
+  }
+  .mech-dash {
+    animation: mech-dash var(--d, 2s) linear infinite;
+  }
+  .mech-shift {
+    animation: mech-shift var(--d, 1s) linear infinite;
+  }
+  .mech-slide {
+    animation: mech-slide var(--d, 5s) ease-in-out infinite alternate;
+  }
+  .mech-blink {
+    animation: mech-blink 2.4s ease-in-out infinite;
+  }
+
+  /* Dirt drifting towards the seal lips and turned away again (SealArt) */
+  .seal-particle {
+    animation: seal-particle 3.6s ease-in-out infinite;
+  }
+
   @media (prefers-reduced-motion: reduce) {
+    .seal-particle,
     .bearing-spin-inner,
     .bearing-spin-cage,
-    .whatsapp-ping {
+    .whatsapp-ping,
+    .marquee-track,
+    .float-slow,
+    .fade-in,
+    .mech-spin,
+    .mech-spin-rev,
+    .mech-dash,
+    .mech-shift,
+    .mech-slide,
+    .mech-blink {
       animation: none;
+    }
+    .group:hover .sheen::after {
+      transition: none;
     }
   }
 }
@@ -193,5 +307,78 @@
   100% {
     transform: scale(1.7);
     opacity: 0;
+  }
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0.35;
+  }
+}
+
+@keyframes seal-particle {
+  0% {
+    transform: translate(16px, 0);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  50% {
+    transform: translate(var(--stop), 14px);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(12px, -26px);
+    opacity: 0;
+  }
+}
+
+@keyframes float-y {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+/* --dash is the length of one repeat of the dash pattern, so the loop is seamless */
+@keyframes mech-dash {
+  to {
+    stroke-dashoffset: calc(var(--dash, 8) * -1px);
+  }
+}
+
+/* --shift-x / --shift-y is one repeat of the pattern being moved */
+@keyframes mech-shift {
+  to {
+    transform: translate(var(--shift-x, 0px), var(--shift-y, 0px));
+  }
+}
+
+@keyframes mech-slide {
+  from {
+    transform: translateX(var(--from, 0px));
+  }
+  to {
+    transform: translateX(var(--to, 0px));
+  }
+}
+
+@keyframes mech-blink {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 1;
   }
 }

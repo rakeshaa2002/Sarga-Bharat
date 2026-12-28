@@ -12,7 +12,7 @@ export function NotFoundPage() {
         crumbs={[{ label: 'Page not found' }]}
       />
       <Container className="flex flex-wrap gap-3 py-16">
-        <ButtonLink to={routes.products}>Browse bearing products</ButtonLink>
+        <ButtonLink to={routes.products}>Browse our products</ButtonLink>
         <ButtonLink to={routes.home} variant="secondary">
           Go to the home page
         </ButtonLink>

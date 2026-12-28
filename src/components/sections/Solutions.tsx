@@ -46,7 +46,8 @@ export function Solutions({ activeId }: { activeId: SolutionSector['id'] }) {
         <Reveal>
           <SectionHeading
             id="solutions-title"
-            title="Application Solutions"
+            eyebrow="Bearing solutions"
+            title="Bearings by Application"
             subtitle="Bearing solutions organised around automotive and industrial duty."
           />
         </Reveal>

@@ -3,7 +3,9 @@ import { ArrowRight } from 'lucide-react'
 import { useState } from 'react'
 import { Link } from 'react-router'
 import { bearingFamilies, bearingProducts, licenseUrls, type BearingFamily } from '../../data/bearings'
-import { bearingPath, routes } from '../../lib/routes'
+import { NBC_BEARINGS_ID } from '../../data/catalogue'
+import { revealViewport } from '../../lib/motion'
+import { bearingPath, categoryPath } from '../../lib/routes'
 import { BearingSectionDrawing } from '../ui/BearingSectionDrawing'
 import { ButtonLink } from '../ui/Button'
 import { Container } from '../ui/Container'
@@ -23,16 +25,17 @@ export function BearingRange({ preview = false }: { preview?: boolean }) {
   const count = (id: BearingFamily | 'all') => (id === 'all' ? bearingProducts.length : bearingProducts.filter((b) => b.family === id).length)
 
   return (
-    <section id="products" aria-labelledby="products-title" className="border-b border-steel-200 bg-white py-20 lg:py-28">
+    <section id="bearing-types" aria-labelledby="bearing-types-title" className="border-b border-steel-200 bg-white py-20 lg:py-28">
       <Container>
         <Reveal>
           <SectionHeading
-            id="products-title"
+            id="bearing-types-title"
+            eyebrow={preview ? undefined : 'Bearing types'}
             title={preview ? 'Our Bearing Range' : 'All Bearing Types'}
             subtitle="Ball, roller and thrust bearings for radial, axial and combined loads, supplied across India."
             aside={
               preview ? (
-                <ButtonLink to={routes.products} variant="secondary">
+                <ButtonLink to={categoryPath(NBC_BEARINGS_ID)} variant="secondary">
                   View all {bearingProducts.length} bearing types <ArrowRight aria-hidden="true" className="size-4" />
                 </ButtonLink>
               ) : undefined
@@ -92,7 +95,7 @@ export function BearingRange({ preview = false }: { preview?: boolean }) {
                   aria-labelledby={`bearing-${b.id}-title`}
                   initial={{ opacity: 0, y: 24 }}
                   whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, margin: '0px 0px -8% 0px' }}
+                  viewport={revealViewport(8)}
                   transition={{ duration: 0.6, delay: (i % 4) * 0.07, ease: [0.22, 1, 0.36, 1] }}
                   className="group relative flex h-full scroll-mt-4 flex-col rounded-lg border border-steel-200 bg-white transition-[border-color,box-shadow,translate] duration-300 hover:-translate-y-1 hover:border-blue-600/50 hover:shadow-raised"
                 >

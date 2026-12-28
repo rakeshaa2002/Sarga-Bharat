@@ -10,12 +10,15 @@ import { Reveal } from '../components/ui/Reveal'
 import { WhatsAppIcon } from '../components/ui/WhatsAppButton'
 import { useEnquiry } from '../context/enquiry-context'
 import { bearingProducts, licenseUrls, solutionSectors, type BearingFamily } from '../data/bearings'
+import { NBC_BEARINGS_ID, categoryById, isNbcType } from '../data/catalogue'
 import { company, whatsappLink } from '../data/company'
+import { finderPath, numbersForBearing } from '../data/nbc'
 import { ease, inViewStagger, staggerItem } from '../lib/motion'
-import { bearingPath, routes, sectorPath } from '../lib/routes'
+import { bearingPath, categoryPath, routes, sectorPath } from '../lib/routes'
 import { NotFoundPage } from './NotFoundPage'
 
 const familyName: Record<BearingFamily, string> = { ball: 'Ball bearing', roller: 'Roller bearing', thrust: 'Thrust bearing' }
+const nbc = categoryById(NBC_BEARINGS_ID)!
 
 export function BearingDetailPage() {
   const { id } = useParams()
@@ -29,13 +32,15 @@ export function BearingDetailPage() {
     ...bearingProducts.filter((b) => b.family !== bearing.family),
   ].slice(0, 4)
   const { author, license, page } = bearing.imageCredit
+  const numbers = numbersForBearing[bearing.id]
 
   return (
     <>
       <PageHeader
+        eyebrow={isNbcType(bearing.id) ? `${nbc.brand} · ${nbc.brandNote}` : undefined}
         title={bearing.name}
         subtitle={bearing.summary}
-        crumbs={[{ label: 'Products', to: routes.products }, { label: bearing.name }]}
+        crumbs={[{ label: 'Products', to: routes.products }, { label: nbc.shortName, to: categoryPath(nbc.id) }, { label: bearing.name }]}
       />
 
       <section className="border-b border-steel-200 bg-white py-14 lg:py-20">
@@ -44,7 +49,7 @@ export function BearingDetailPage() {
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, ease }}
-            className="relative overflow-hidden rounded-lg border border-steel-200 bg-white"
+            className="relative self-start overflow-hidden rounded-lg border border-steel-200 bg-white"
           >
             <img
               src={`/images/bearings/${bearing.id}-600.webp`}
@@ -90,7 +95,7 @@ export function BearingDetailPage() {
             <h2 className="mt-8 text-xl font-bold text-navy-900">Supply across India</h2>
             <ul className="mt-4 space-y-3 text-[15px] text-steel-600">
               {[
-                `${bearing.name} for automotive and industrial applications`,
+                `${bearing.name}${isNbcType(bearing.id) ? ` from ${nbc.brand},` : ''} for automotive and industrial applications`,
                 'Sizes, series, seals, cages and clearances confirmed on enquiry',
                 `Enquiries handled by our ${company.location} team for customers across India`,
               ].map((point) => (
@@ -117,6 +122,19 @@ export function BearingDetailPage() {
               </a>
             </div>
 
+            {numbers && (
+              <Link
+                to={finderPath({ type: numbers })}
+                className="group mt-8 flex items-center justify-between gap-4 rounded-lg border border-steel-200 bg-steel-50 px-5 py-4 transition-colors hover:border-blue-600"
+              >
+                <span>
+                  <span className="block text-[15px] font-bold text-navy-900 group-hover:text-blue-700">See the NBC part numbers</span>
+                  <span className="block text-sm text-steel-600">Search the range, with case quantities, and build a quote list</span>
+                </span>
+                <ArrowRight aria-hidden="true" className="size-5 shrink-0 text-blue-700 transition-transform duration-300 group-hover:translate-x-1" />
+              </Link>
+            )}
+
             <p className="mt-8 text-sm text-steel-600">
               Used across{' '}
               {solutionSectors.map((s, i) => (
@@ -139,7 +157,7 @@ export function BearingDetailPage() {
             <h2 id="related-title" className="text-2xl font-bold text-navy-900 sm:text-3xl">
               Related bearings
             </h2>
-            <Link to={routes.products} className="inline-flex items-center gap-1.5 font-semibold text-blue-700 hover:text-navy-900">
+            <Link to={categoryPath(nbc.id)} className="inline-flex items-center gap-1.5 font-semibold text-blue-700 hover:text-navy-900">
               All bearing types <ArrowRight aria-hidden="true" className="size-4" />
             </Link>
           </Reveal>
@@ -168,7 +186,7 @@ export function BearingDetailPage() {
         </Container>
       </section>
 
-      <CtaBand title={`Looking for ${bearing.name.toLowerCase()}?`} />
+      <CtaBand interest={bearing.name} title={`Looking for ${bearing.name}?`} text={`Send us ${nbc.enquiryHint}. Our ${company.location} team will get back to you with a quotation.`} />
     </>
   )
 }

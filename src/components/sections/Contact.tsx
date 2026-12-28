@@ -13,12 +13,12 @@ export function Contact() {
       <Container>
         <Reveal className="grid shadow-sm lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
           <div className="on-dark rounded-t-lg bg-navy-950 p-7 text-white sm:p-10 lg:rounded-l-lg lg:rounded-tr-none xl:p-12">
-            <p className="text-sm font-semibold text-cyan-400">Bearing enquiries and quotes</p>
+            <p className="eyebrow">Enquiries and quotes</p>
             <h2 id="contact-title" className="mt-3 text-[2rem] leading-[1.1] font-bold tracking-[-0.015em] sm:text-[2.35rem]">
-              Looking for the Right Bearing?
+              Tell Us What You Need
             </h2>
             <p className="mt-4 text-[16px] leading-relaxed text-steel-300">
-              Share your bearing type, size or part number and application with our team to discuss suitable options.
+              Share the product, size or part number and the application, or send a drawing for machined parts. Our team will discuss suitable options.
             </p>
 
             <a
@@ -73,7 +73,7 @@ export function Contact() {
             <div className="mb-5 border-b border-steel-100 pb-4">
               <h3 className="text-2xl leading-tight font-bold text-navy-900 [font-stretch:88%]">Request a Quote</h3>
               <p className="mt-1 text-sm text-steel-600">
-                Include the bearing type or part number, quantity and where it will be used.
+                Include the product or part number, quantity and where it will be used.
               </p>
             </div>
             <EnquiryForm />

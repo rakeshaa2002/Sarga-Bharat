@@ -1,10 +1,12 @@
 import { AnimatePresence, m, type Variants } from 'framer-motion'
-import { Car, CircleDot, Search, Sparkles } from 'lucide-react'
+import { Award, Handshake, Search, Settings2 } from 'lucide-react'
 import { useId, useMemo, useState, type FormEvent, type KeyboardEvent } from 'react'
 import { useEnquiry } from '../../context/enquiry-context'
+import { NBC_BEARINGS_ID } from '../../data/catalogue'
 import { company, whatsappLink } from '../../data/company'
+import { OTHER_INTEREST } from '../../data/enquiry'
 import { useNavigate } from 'react-router'
-import { bearingPath, routes, sectorPath, technologyPath } from '../../lib/routes'
+import { categoryPath, routes } from '../../lib/routes'
 import { searchCatalogue, type SearchEntry } from '../../lib/search'
 import { BearingSpinner } from '../ui/BearingSpinner'
 import { BrandMark } from '../ui/BrandLogo'
@@ -13,17 +15,18 @@ import { Container } from '../ui/Container'
 import { WhatsAppIcon } from '../ui/WhatsAppButton'
 
 const suggestions = [
-  { label: 'Deep groove ball', target: bearingPath('deep-groove-ball') },
-  { label: 'Tapered roller', target: bearingPath('tapered-roller') },
-  { label: 'Wheel hub units', target: sectorPath('automotive') },
-  { label: 'Electric motor', target: sectorPath('industrial') },
-  { label: 'Insulated bearings', target: technologyPath('electrically-insulated') },
+  { label: 'NBC bearings', target: categoryPath(NBC_BEARINGS_ID) },
+  { label: 'Timing belts', target: categoryPath('timing-belts-pulleys') },
+  { label: 'Guideways', target: categoryPath('machine-guideways') },
+  { label: 'Cutting tools', target: categoryPath('cutting-tools') },
+  { label: 'CNC machining', target: routes.machining },
 ]
 
+// the three promises on the brochure cover
 const highlights = [
-  { icon: CircleDot, title: 'Ball, roller & thrust', text: '10 bearing types, from deep groove to four-row' },
-  { icon: Car, title: 'Application sectors', text: 'Automotive and industrial solutions' },
-  { icon: Sparkles, title: 'Specialised technologies', text: 'Insulated, hybrid ceramic and sensor-integrated' },
+  { icon: Award, title: 'Quality Products', text: 'NBC bearings and components from established brands' },
+  { icon: Handshake, title: 'Reliable Supply', text: 'Timely supply, with pan-India sales and service support' },
+  { icon: Settings2, title: 'Technical Support', text: 'Selection, sizing and application engineering' },
 ]
 
 const intro: Variants = {
@@ -77,7 +80,7 @@ export function Hero() {
               <span className="flex-1 bg-white" />
               <span className="flex-1 bg-[#138808]" />
             </span>
-            {company.tagline}
+            Authorised Distributor · NBC Bearings
           </m.p>
 
           <m.h1
@@ -85,22 +88,22 @@ export function Hero() {
             id="hero-title"
             className="mt-5 text-[2.5rem] leading-[1.04] font-bold tracking-[-0.025em] text-white [font-stretch:80%] sm:text-[3.3rem] lg:text-[3.05rem] xl:text-[3.6rem]"
           >
-            Precision Bearing Solutions for Automotive &amp; Industrial
+            Your Trusted Partner for Precision Mechanical <span className="text-orange-400">Components</span>
           </m.h1>
 
           <m.p variants={rise} className="mt-5 max-w-[37rem] text-base leading-relaxed text-steel-300 sm:text-lg">
-            From deep groove ball bearings to heavy-duty automotive and industrial assemblies, {company.shortName}{' '}
-            Industries offers precision bearing solutions for vehicles and machinery, with Indian roots and a global
-            outlook.
+            NBC bearings, timing belts and pulleys, rack and pinion systems, pillow blocks, machine guideways and
+            cutting tools, with CNC / VMC machining services. Supplied to manufacturers across India from{' '}
+            {company.location}.
           </m.p>
 
           <m.div variants={rise} className="mt-7 max-w-[38rem]">
-            <BearingSearch />
+            <CatalogueSearch />
           </m.div>
 
           <m.div variants={rise} className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
             <ButtonLink to={routes.products} size="lg" variant="outline-light">
-              Explore Bearing Range
+              Explore Products
             </ButtonLink>
             <ButtonLink to={routes.contact} size="lg">
               Request a Quote
@@ -138,8 +141,8 @@ export function Hero() {
   )
 }
 
-/** Product search over the bearing range, sector solutions and technologies (ARIA combobox pattern). */
-function BearingSearch() {
+/** Search over the product range, machining services, bearing solutions and industries (ARIA combobox pattern). */
+function CatalogueSearch() {
   const [query, setQuery] = useState('')
   const [open, setOpen] = useState(false)
   const [active, setActive] = useState(-1)
@@ -158,7 +161,7 @@ function BearingSearch() {
   }
 
   const askTeam = () => {
-    requestInterest('Other / not sure yet', `I am looking for: ${query.trim()}`)
+    requestInterest(OTHER_INTEREST, `I am looking for: ${query.trim()}`)
     setOpen(false)
     navigate(routes.contact)
   }
@@ -190,7 +193,7 @@ function BearingSearch() {
       <form role="search" onSubmit={onSubmit} className="flex shadow-sm">
         <div className="relative flex-1">
           <label htmlFor={`${listId}-input`} className="sr-only">
-            Search bearing types, applications or technologies
+            Search products, services, industries and NBC bearing numbers
           </label>
           <Search aria-hidden="true" className="pointer-events-none absolute top-1/2 left-3.5 size-5 -translate-y-1/2 text-steel-400" />
           <input
@@ -211,7 +214,7 @@ function BearingSearch() {
             onFocus={() => setOpen(true)}
             onBlur={() => setOpen(false)}
             onKeyDown={onKeyDown}
-            placeholder="Search bearing types, applications or technologies…"
+            placeholder="Search a product or bearing number, e.g. 6205"
             className="h-13 w-full rounded-l border border-r-0 border-steel-300 bg-white pr-4 pl-11 text-[15px] text-ink placeholder:text-steel-400 focus-visible:border-blue-600 focus-visible:outline-offset-0"
           />
         </div>
@@ -231,7 +234,7 @@ function BearingSearch() {
             className="absolute inset-x-0 top-full z-30 mt-1.5 overflow-hidden rounded border border-steel-200 bg-white shadow-raised"
           >
             {results.length > 0 ? (
-              <ul id={listId} role="listbox" aria-label="Matching bearings and solutions" className="max-h-80 overflow-y-auto p-1.5">
+              <ul id={listId} role="listbox" aria-label="Matching products and services" className="max-h-80 overflow-y-auto p-1.5">
                 {results.map((entry, i) => (
                   <li
                     key={entry.id}
@@ -258,7 +261,7 @@ function BearingSearch() {
             ) : (
               <div id={listId} className="p-4 text-sm text-steel-600">
                 <p>
-                  No bearing or solution matches “<span className="font-semibold text-navy-900">{query.trim()}</span>”.
+                  No product or service matches “<span className="font-semibold text-navy-900">{query.trim()}</span>”.
                 </p>
                 <button
                   type="button"
@@ -298,7 +301,7 @@ function BearingSearch() {
 
 const draw = { duration: 0.9, ease: [0.65, 0, 0.35, 1] as const }
 
-/** The hero photograph presented as an engineering drawing sheet with a rotating detail view. */
+/** The product photograph presented as an engineering drawing sheet with a rotating detail view. */
 function HeroDrawing() {
   return (
     <figure className="relative">
@@ -310,31 +313,30 @@ function HeroDrawing() {
         <ZoneMarkers />
 
         <div className="relative bg-white ring-1 ring-navy-900/30">
-          <div className="aspect-[4/3] overflow-hidden bg-steel-100 sm:aspect-[16/10] lg:aspect-square">
-            <m.picture
-              className="block h-full w-full"
+          <div className="relative aspect-[6/5] overflow-hidden bg-steel-100">
+            <m.img
+              src="/images/photos/hero-products-1000.webp"
+              srcSet="/images/photos/hero-products-640.webp 640w, /images/photos/hero-products-1000.webp 1000w, /images/photos/hero-products-1280.webp 1280w"
+              sizes="(min-width: 1280px) 520px, (min-width: 1024px) 44vw, 100vw"
+              alt="Timing belt and pulleys, pillow block bearing unit, gear rack, linear guideway and carbide end mills on a machine table"
+              width={1280}
+              height={1054}
+              fetchPriority="high"
+              decoding="async"
               initial={{ scale: 1.08 }}
               animate={{ scale: 1 }}
               transition={{ duration: 1.6, ease: [0.22, 1, 0.36, 1] }}
-            >
-              <source
-                media="(min-width: 1024px)"
-                type="image/webp"
-                srcSet="/images/photos/hero-precision-bearings-square-640.webp 640w, /images/photos/hero-precision-bearings-square-1000.webp 1000w"
-                sizes="(min-width: 1280px) 500px, 42vw"
-              />
-              <img
-                src="/images/photos/hero-precision-bearings-800.webp"
-                srcSet="/images/photos/hero-precision-bearings-800.webp 800w, /images/photos/hero-precision-bearings-1280.webp 1280w"
-                sizes="100vw"
-                alt="High-precision industrial ball bearings and tapered roller bearings with technical drafting schematics"
-                width={1024}
-                height={1024}
-                fetchPriority="high"
-                decoding="async"
-                className="h-full w-full object-cover object-center"
-              />
-            </m.picture>
+              className="h-full w-full object-cover object-center"
+            />
+            <span className="float-slow absolute bottom-3 left-3 flex items-center gap-2.5 rounded-md bg-white/95 px-3 py-2 shadow-raised ring-1 ring-navy-900/10 backdrop-blur-sm sm:bottom-4 sm:left-4">
+              <span aria-hidden="true" className="grid size-8 place-items-center rounded-full bg-navy-900 text-white">
+                <Award className="size-4" strokeWidth={2} />
+              </span>
+              <span className="leading-tight">
+                <span className="block text-[10px] font-semibold tracking-wider text-steel-600 uppercase">Authorised Distributor</span>
+                <span className="block text-sm font-bold text-navy-900">NBC Bearings</span>
+              </span>
+            </span>
           </div>
           <TitleBlock />
         </div>
@@ -357,12 +359,12 @@ function HeroDrawing() {
 }
 
 function ZoneMarkers() {
-  const marker = 'text-[9px] font-medium tracking-wider text-steel-300 uppercase select-none'
+  const marker = 'text-[9px] font-medium tracking-wider whitespace-nowrap text-steel-300 uppercase select-none'
   return (
     <>
       <div aria-hidden="true" className="absolute inset-x-6 top-1.5 flex justify-between">
         <span className={marker}>Zone A</span>
-        <span className={marker}>Bearing range</span>
+        <span className={marker}>Product range</span>
         <span className={`${marker} invisible sm:visible`}>Zone B</span>
       </div>
       <div aria-hidden="true" className="absolute inset-y-6 left-1.5 flex flex-col justify-between">
@@ -375,7 +377,7 @@ function ZoneMarkers() {
       </div>
       <div aria-hidden="true" className="absolute inset-x-6 bottom-1.5 flex justify-between">
         <span className={marker}>Ref: SBI-IND-2026</span>
-        <span className={marker}>{company.tagline}</span>
+        <span className={`${marker} hidden sm:inline`}>{company.strapline}</span>
       </div>
     </>
   )
@@ -411,12 +413,12 @@ function TitleBlock() {
       </div>
       <dl className="grid grid-cols-2">
         <div className={`border-r border-navy-900/25 ${cell}`}>
-          <dt className={key}>Bearing range</dt>
-          <dd className="mt-1 text-xs leading-snug text-steel-600">Ball, roller, thrust and four-row bearings</dd>
+          <dt className={key}>Product range</dt>
+          <dd className="mt-1 text-xs leading-snug text-steel-600">Bearings, belts and pulleys, rack and pinion, guideways, cutting tools</dd>
         </div>
         <div className={cell}>
-          <dt className={key}>Sectors</dt>
-          <dd className="mt-1 text-xs leading-snug text-steel-600">Automotive and industrial</dd>
+          <dt className={key}>Services</dt>
+          <dd className="mt-1 text-xs leading-snug text-steel-600">CNC / VMC machining and technical support</dd>
         </div>
       </dl>
     </m.figcaption>

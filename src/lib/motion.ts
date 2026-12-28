@@ -13,10 +13,17 @@ export const staggerItem: Variants = {
   show: { opacity: 1, y: 0, transition: { duration: 0.6, ease } },
 }
 
+/**
+ * Viewport settings for scroll reveals. `bottom` is how far above the lower edge, in % of the screen, an
+ * element must rise before it plays. The large top margin counts everything above the screen as seen, so
+ * content that a fast scroll, the End key or a jump link skips past is never left invisible.
+ */
+export const revealViewport = (bottom = 10) => ({ once: true, margin: `100000px 0px ${-bottom}% 0px` }) as const
+
 /** Props that start a `stagger` sequence when the element scrolls into view. */
 export const inViewStagger = {
   variants: stagger,
   initial: 'hidden',
   whileInView: 'show',
-  viewport: { once: true, margin: '0px 0px -10% 0px' },
+  viewport: revealViewport(),
 } as const

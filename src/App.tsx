@@ -6,9 +6,12 @@ import { ScrollManager } from './components/layout/ScrollManager'
 import { Seo } from './components/layout/Seo'
 import { WhatsAppButton } from './components/ui/WhatsAppButton'
 import { EnquiryProvider } from './context/EnquiryProvider'
-import { BearingDetailPage } from './pages/BearingDetailPage'
+import { routes } from './lib/routes'
+import { IndustriesPage } from './pages/IndustriesPage'
+import { MachiningPage } from './pages/MachiningPage'
 import { NotFoundPage } from './pages/NotFoundPage'
-import { AboutPage, ContactPage, HomePage, ProductsPage, SolutionsPage, TechnologiesPage } from './pages/pages'
+import { NbcToolRoute } from './pages/nbc/NbcToolRoute'
+import { AboutPage, ContactPage, HomePage, ProductDetailPage, ProductsPage, SolutionsPage, TechnologiesPage } from './pages/pages'
 
 /** Shared frame for every page. The router itself is provided by main.tsx (browser) or the pre-renderer. */
 function Layout() {
@@ -44,7 +47,13 @@ export default function App() {
       <Route element={<Layout />}>
         <Route index element={<HomePage />} />
         <Route path="products" element={<ProductsPage />} />
-        <Route path="products/:id" element={<BearingDetailPage />} />
+        <Route path="products/:id" element={<ProductDetailPage />} />
+        <Route path={routes.nbcNumbers} element={<NbcToolRoute tool="numbers" />} />
+        <Route path={routes.nbcVehicles} element={<NbcToolRoute tool="vehicles" />} />
+        <Route path={routes.nbcCodes} element={<NbcToolRoute tool="codes" />} />
+        <Route path={routes.nbcGrease} element={<NbcToolRoute tool="grease" />} />
+        <Route path="cnc-machining" element={<MachiningPage />} />
+        <Route path="industries" element={<IndustriesPage />} />
         <Route path="solutions" element={<SolutionsPage />} />
         <Route path="solutions/:sector" element={<SolutionsPage />} />
         <Route path="technologies" element={<TechnologiesPage />} />
