@@ -1,0 +1,56 @@
+@import '@fontsource-variable/archivo/wdth.css';
+@import 'tailwindcss' source(none);
+@import '../theme.css';
+@source './';
+
+@layer base {
+  body {
+    @apply bg-steel-50 font-sans text-[14px] leading-normal text-ink antialiased;
+  }
+  button:not(:disabled),
+  summary {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-blue-600);
+    outline-offset: 2px;
+  }
+  dialog {
+    margin: auto;
+    color: inherit;
+  }
+  dialog::backdrop {
+    background: rgb(7 26 51 / 0.55);
+  }
+  h1,
+  h2,
+  h3 {
+    font-stretch: 88%;
+  }
+}
+
+@layer components {
+  .field {
+    @apply block w-full rounded border border-steel-300 bg-white px-2.5 text-[14px] text-ink placeholder:text-steel-400 hover:border-steel-400 focus-visible:border-blue-600 focus-visible:outline-offset-0 disabled:bg-steel-100 disabled:text-steel-600;
+    /* 16px stops iPhones from zooming in when a field is tapped */
+    @media (pointer: coarse) {
+      font-size: 16px;
+    }
+  }
+  .panel {
+    @apply rounded border border-steel-200 bg-white;
+  }
+  .th {
+    @apply px-3 py-2 text-left text-[12px] font-semibold whitespace-nowrap text-steel-600;
+  }
+  .td {
+    @apply px-3 py-2.5 align-top;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}

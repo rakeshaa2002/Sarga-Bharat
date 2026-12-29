@@ -5,16 +5,18 @@ the World"). It presents the company's product range (NBC bearings, timing belts
 pillow blocks and bearing units, machine guideways, cutting tools), its CNC / VMC machining services and the
 industries it serves, and invites B2B enquiries by form or WhatsApp.
 
-This is a **frontend-only website**. There is no e-commerce, cart, login, database or backend.
+The company's own **CRM** is part of the same project, at `/admin`: leads, quotations, GST invoices and payments. See
+[CRM](#crm) for how to connect its database and email.
 
 ## Tech stack
 
 - React 19 + TypeScript, built with Vite
 - React Router 7, with every page pre-rendered to static HTML at build time (for search engines)
-- Tailwind CSS v4 (design tokens and animation keyframes in `src/index.css`)
+- Tailwind CSS v4 (design tokens in `src/theme.css`, animation keyframes in `src/index.css`)
 - Framer Motion through `LazyMotion` with `domMax` (scroll reveals, tab and filter transitions, layout animation)
 - Lucide React icons
 - Archivo variable font, self-hosted through `@fontsource-variable/archivo`
+- CRM: one Vercel function (`api/index.ts`), Postgres (`pg`), Nodemailer and pdf-lib
 
 ## Getting started
 
@@ -32,6 +34,7 @@ npm run dev        # http://localhost:5173
 | `npm run preview`   | Serve the production build locally               |
 | `npm run typecheck` | Run the TypeScript compiler only                 |
 | `npm run lint`      | Lint with oxlint                                 |
+| `npm test`          | Check the CRM end to end on an in-memory database |
 
 ### Deploying
 
@@ -46,7 +49,8 @@ VITE_SITE_URL=https://sargabharatindustries.com
 `scripts/prerender.mjs`, which writes `dist/<page>/index.html` for every page with its own title, description,
 keywords, canonical and hreflang (en-IN) links, Open Graph tags and structured data, plus `404.html`,
 `sitemap.xml` and `robots.txt`.
-In the browser, React attaches to that HTML. `dist/` is a static site and can be hosted on any static host.
+In the browser, React attaches to that HTML. The public pages are static files; only the CRM and the saving of enquiries
+need the API, which runs on Vercel.
 
 ## SEO
 
@@ -179,6 +183,73 @@ every field already written into the message; the visitor presses Send in WhatsA
 opens the WhatsApp app, on computers WhatsApp Web or the desktop app. If the browser blocks the new tab, the
 confirmation panel offers an "Open WhatsApp" button instead. The message format is set by `enquiryMessage()` in
 `src/lib/enquiry.ts`.
+
+The enquiry is also **saved as a lead in the CRM** (`POST /api/enquiry`), and the office gets an email. If that fails, for
+example because the database isn't connected yet, WhatsApp still works and the visitor sees no error.
+
+## CRM
+
+Sign in at `https://sargabharatindustries.com/admin`. It is hidden from search engines and not linked from the site.
+
+**What it does**
+
+- **Today:** follow-ups due, overdue invoices, open quotations, sales by month
+- **Leads:** website enquiries arrive by themselves; add the ones from calls, WhatsApp, visits or portals. Each has a stage,
+  a history of calls and notes, and a next follow-up date. List or drag-and-drop board
+- **Quotations:** made from a lead in one step. Typing an NBC number (6205, or 6205 2RS) fills the line. Sent by email with the
+  PDF attached, or by WhatsApp as a private link. Accepted quotations become invoices
+- **Invoices:** GST tax invoices with CGST + SGST or IGST chosen by the place of supply, HSN summary and amount in words.
+  Payments, reminders for overdue ones, and a sales register (CSV) for the accountant
+- **Customers, price list, settings:** company and bank details, terms, number prefixes, people and their access
+
+**Rules it keeps**
+
+- An invoice gets its number when it is *issued*: numbers run without gaps, restart each April and stay within the 16
+  characters GST allows. An issued invoice can't be edited or deleted, only cancelled, and the number stays on record.
+- Totals are always worked out on the server, in whole paise (`computeTotals()` in `shared/crm.ts`).
+- Papers keep the customer and company details they were made with.
+- Staff can do daily work. Owners can also change settings, manage people, delete leads, remove payments and cancel invoices.
+
+GST rates and HSN codes are typed in or come from the price list. 18% and HSN 8482 (ball and roller bearings) are filled in as
+a starting point; have the accountant confirm the codes in use. The CRM does not create e-invoices (IRN), e-way bills or
+credit notes.
+
+### Connecting it (once, in Vercel)
+
+1. **Database.** Project > Storage > Create Database > Neon (Postgres). Choose the region nearest India and connect it to
+   the project. This adds `DATABASE_URL`. The tables are created on first use.
+2. **Settings.** Project > Settings > Environment Variables, for Production:
+
+   | Name | Value |
+   | --- | --- |
+   | `ADMIN_EMAIL` | Email address of the owner's sign-in |
+   | `ADMIN_PASSWORD` | A first password of at least 10 characters |
+   | `SMTP_USER` | The Gmail address that sends the mail |
+   | `SMTP_PASS` | An app password for it: turn on 2-Step Verification in the Google account, then create one at myaccount.google.com/apppasswords. The normal password does not work |
+   | `CRON_SECRET` | Any long random text; allows the morning summary email |
+
+   For a mail provider other than Gmail also set `SMTP_HOST`, `SMTP_PORT` (465 or 587) and `MAIL_FROM`.
+3. **Redeploy**, open `/admin` and sign in. Then change the password (the key icon), fill in the bank details under Settings and
+   send a test email.
+
+`ADMIN_EMAIL` and `ADMIN_PASSWORD` only create the first account. Afterwards they have no effect and `ADMIN_PASSWORD` can be
+removed. Never put any of these values in the repository.
+
+### Working on it
+
+`npm run dev` runs the CRM at `http://localhost:5173/admin` without any setup beyond `ADMIN_EMAIL` and `ADMIN_PASSWORD` in `.env`:
+it uses a Postgres inside Node, kept in `.data/`, and saves emails to `.data/mail/` instead of sending them.
+
+```
+api/index.ts      the one Vercel function; hands every /api request to server/app.ts
+server/           routes, database and migrations (db.ts), sign-in (auth.ts), PDFs (pdf.ts), email (mail.ts)
+shared/crm.ts     types, GST and money arithmetic, numbering; used by the server and the screens
+src/admin/        the screens (a separate page, so visitors never download them)
+tests/            end-to-end checks of the API
+```
+
+To change the tables, add an entry to `migrations` in `server/db.ts`; never edit one that has been released. The daily
+summary is scheduled in `vercel.json` (03:00 UTC, 8:30 in India).
 
 ## Motion
 

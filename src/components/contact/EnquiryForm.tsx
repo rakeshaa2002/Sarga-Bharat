@@ -65,7 +65,8 @@ export function EnquiryForm() {
       return
     }
     // synchronous, so the WhatsApp tab opens as part of the submit click and isn't blocked as a popup
-    const outcome = submitEnquiry(values)
+    const trap = String(new FormData(e.currentTarget).get('website') ?? '')
+    const outcome = submitEnquiry(values, trap)
     setResult({ values, outcome })
   }
 
@@ -115,6 +116,11 @@ export function EnquiryForm() {
           <p id="enquiry-note" className="text-xs text-steel-500">
             Fields marked with an asterisk (*) are required for quotation review.
           </p>
+
+          {/* left empty by people; automated form fillers complete it and are ignored */}
+          <div aria-hidden="true" className="absolute left-[-9999px]">
+            <input type="text" name="website" tabIndex={-1} autoComplete="off" />
+          </div>
 
           <div className="mt-5 grid gap-x-5 gap-y-4 sm:grid-cols-2">
             <Field field="fullName" label="Name *" error={visibleError('fullName')}>
@@ -185,7 +191,8 @@ export function EnquiryForm() {
             </Button>
             <p className="text-[12px] leading-relaxed text-steel-600 sm:max-w-[17rem] sm:text-right">
               WhatsApp opens with your enquiry filled in. Press Send to deliver it to{' '}
-              <span className="font-semibold whitespace-nowrap text-navy-900">{company.whatsapp.display}</span>.
+              <span className="font-semibold whitespace-nowrap text-navy-900">{company.whatsapp.display}</span>. We may keep a copy
+              so our sales team can follow up.
             </p>
           </div>
         </m.form>
@@ -204,6 +211,14 @@ function SuccessPanel({
   onReset: () => void
 }) {
   const headingRef = useRef<HTMLHeadingElement>(null)
+  const [saved, setSaved] = useState(false)
+  useEffect(() => {
+    let current = true
+    outcome.saved.then((ok) => current && setSaved(ok))
+    return () => {
+      current = false
+    }
+  }, [outcome])
 
   // Mounted only after the form's exit animation, so focus lands once the panel exists.
   useEffect(() => headingRef.current?.focus(), [])
@@ -235,6 +250,11 @@ function SuccessPanel({
         <p className="mt-3 text-[15px] leading-relaxed text-steel-600">
           Your browser stopped WhatsApp from opening. Select Open WhatsApp below, then press Send to deliver your
           enquiry about <span className="font-semibold text-navy-900">{values.interest}</span>.
+        </p>
+      )}
+      {saved && (
+        <p className="mt-3 text-[15px] leading-relaxed text-steel-600">
+          Our sales team has also received your details and will get back to you.
         </p>
       )}
       <div className="mt-6 flex flex-wrap gap-3">
