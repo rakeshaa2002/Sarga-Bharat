@@ -109,7 +109,7 @@ const toolMeta: Record<NbcTool['id'], { title: string; description: string; keyw
     title: 'NBC Bearing Number List & Part Finder | 6205, 6305, NU, UCP | India',
     description:
       'Search 3,100+ NBC bearing part numbers with case quantities: 60, 62 and 63 series ball, taper, cylindrical, spherical, UC unit, wheel hub and clutch bearings. Quotes from Sarga Bharath, Bengaluru.',
-    keywords: ['NBC bearing number list', 'NBC bearing catalogue', 'NBC bearing 6205', 'NBC 6305 bearing', 'NBC 6203 ZZ', 'NBC taper roller bearing 30205', 'NBC UCP 205', 'NBC 22220', 'bearing part number search India', 'NBC bearing price list enquiry'],
+    keywords: ['NBC bearing number list', 'NBC bearing catalogue', 'NBC bearing catalogue PDF download', 'NBC bearing 6205', 'NBC 6305 bearing', 'NBC 6203 ZZ', 'NBC taper roller bearing 30205', 'NBC UCP 205', 'NBC 22220', 'bearing part number search India', 'NBC bearing price list enquiry'],
     jsonLd: [faqSchema(numberFaqs)],
   },
   vehicles: {

@@ -3,6 +3,7 @@ import { NBC_BEARINGS_ID, productCategories } from '../data/catalogue'
 import { rangeLabel } from '../data/enquiry'
 import { industries } from '../data/industries'
 import { machining } from '../data/machining'
+import { downloads } from '../data/downloads'
 import { finderPath, nbcTools, nbcTypes, type NbcTool } from '../data/nbc'
 import { bearingPath, categoryPath, industryPath, routes, sectorPath, technologyPath } from './routes'
 
@@ -108,6 +109,13 @@ export const searchIndex: SearchEntry[] = [
       keywords: `${s.tabLabel} ${s.title}`,
     })),
   ),
+  ...downloads.map((file) => ({
+    id: `download-${file.id}`,
+    label: file.title,
+    kind: 'PDF download',
+    target: `${routes.products}#downloads`,
+    keywords: `pdf download brochure catalogue catalog leaflet ${file.label}`,
+  })),
   ...technologies.map((t) => ({
     id: t.id,
     label: t.name,

@@ -8,9 +8,11 @@ import { ToolHeader } from '../../components/nbc/ToolHeader'
 import { CtaBand } from '../../components/sections/CtaBand'
 import { Faq } from '../../components/sections/Faq'
 import { Container } from '../../components/ui/Container'
+import { DownloadButton } from '../../components/ui/DownloadButton'
 import { EnquireLink } from '../../components/ui/EnquireLink'
 import { Reveal } from '../../components/ui/Reveal'
 import { SectionHeading } from '../../components/ui/SectionHeading'
+import { rangeBook } from '../../data/downloads'
 import { nbcTypes, numberFaqs, type NbcTypeId } from '../../data/nbc'
 import { inViewStagger, staggerItem } from '../../lib/motion'
 import { allNumbers, describeNumber, findNumbers, numbersByType, seriesOf } from '../../lib/nbc-numbers'
@@ -330,6 +332,7 @@ function NumberList() {
             eyebrow="The full range"
             title="NBC Bearing Number List"
             subtitle="Every number in the range by type and series. Open a type to read or print it."
+            aside={<DownloadButton file={rangeBook} label="Download Range Book" size="lg" variant="secondary" />}
           />
         </Reveal>
         <ul className="mt-10 divide-y divide-steel-200 rounded-lg border border-steel-200">

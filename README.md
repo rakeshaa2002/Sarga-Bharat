@@ -67,7 +67,7 @@ belt supplier India", "rack and pinion supplier India", "UCP pillow block bearin
 | Address | Page |
 | --- | --- |
 | `/` | Home: hero with product search, key figures, product range, NBC bearings, machining, industries, support process, strengths, questions |
-| `/products` | The six product categories and the machining services |
+| `/products` | The six product categories, the machining services and the PDF downloads (`#downloads`) |
 | `/products/<category>` | One page per category: benefits, range, technical table, applications, selection guide, questions |
 | `/products/<bearing>` | One page per bearing type: photo, section drawing, related bearings, quote request |
 | `/products/nbc-bearings/part-numbers` | NBC part number finder: 3,120 numbers by type and series, with a quote list |
@@ -105,6 +105,7 @@ src/
     nbc.ts                     NBC bearing groups, tool pages, brand facts, questions (loaded with the site)
     nbc-numbers.ts             the 3,120 NBC part numbers with their case quantities (loaded on demand)
     nbc-fitments.ts            bearings by vehicle; nbc-codes.ts: number codes; nbc-grease.ts: grease packs
+    downloads.ts               the brochure and range book PDFs offered for download
     company.ts                 name, taglines, profile, credentials, strengths, offices, phone, email, WhatsApp
     navigation.ts              menu and mega menu, built from the files above
   components/
@@ -131,6 +132,10 @@ public/
   (`whatsapp.number`, in the international format `91XXXXXXXXXX`); every WhatsApp link uses it.
 - **NBC part numbers, vehicles, codes and grease:** the `nbc*.ts` files in `src/data/`. In `nbc-numbers.ts` each entry
   is `number:case quantity`. When NBC issues a new range book, update these files and the edition named on the pages.
+- **PDF downloads:** `src/data/downloads.ts` describes the two files in `public/documents/`: the company brochure and
+  the NBC Product Range Book. To replace one, keep its file name, then update its page count, size and cover picture
+  (`cover-*` in `public/images/photos/`). Both are served with `noindex` (`vercel.json`), so that search engines show
+  the site's pages rather than the PDFs.
 - **Bearing drawings:** each type in `bearings.ts` names a drawing in `bearing-sections.ts`. The drawings are
   schematic half-sections in a 160 × 128 coordinate space with the bearing axis along `y = 120`.
 
@@ -143,7 +148,8 @@ confirmed them.
 The NBC part numbers, case quantities, vehicle fitments, number codes, grease details and brand facts come from NBC's
 Product Range Book (NEI Ltd, February 2023), with obvious spelling mistakes in vehicle names corrected. It lists what
 NBC makes, not what the company has in stock, and the pages say so. Vehicle names are used only to show fitment. The
-book is NEI's copyright: the site does not host it or use its photos or the NBC logo. `isNbcType()` keeps the NBC name
+book is NEI's copyright. It is offered as an unchanged PDF with a picture of its cover; its photos and the NBC logo are
+not used elsewhere on the site. `isNbcType()` keeps the NBC name
 off the four-row roller bearing page, the one type that neither the brochure nor the book lists as NBC.
 
 The GST details and certificate (`public/documents/`) come from the company's GST REG-06 of 27 November

@@ -1,10 +1,12 @@
 import { m } from 'framer-motion'
 import { Compass, HeartHandshake, Telescope } from 'lucide-react'
 import { company, credentials } from '../../data/company'
+import { brochure } from '../../data/downloads'
 import { inViewStagger, staggerItem } from '../../lib/motion'
 import { routes } from '../../lib/routes'
 import { ButtonLink } from '../ui/Button'
 import { Container } from '../ui/Container'
+import { DownloadButton } from '../ui/DownloadButton'
 import { Photo } from '../ui/Photo'
 import { Reveal } from '../ui/Reveal'
 
@@ -79,13 +81,14 @@ export function About() {
               </blockquote>
               <figcaption className="mt-1.5 text-sm text-steel-600">Our philosophy</figcaption>
             </figure>
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
               <ButtonLink to={routes.contact} size="lg">
                 Contact Our Team
               </ButtonLink>
               <ButtonLink to={routes.products} size="lg" variant="secondary">
                 Explore Products
               </ButtonLink>
+              <DownloadButton file={brochure} label="Download Brochure" size="lg" variant="secondary" />
             </div>
           </Reveal>
         </div>

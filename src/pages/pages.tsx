@@ -5,6 +5,7 @@ import { BearingsSpotlight } from '../components/sections/BearingsSpotlight'
 import { Capabilities } from '../components/sections/Capabilities'
 import { Contact } from '../components/sections/Contact'
 import { CtaBand } from '../components/sections/CtaBand'
+import { Downloads } from '../components/sections/Downloads'
 import { Faq } from '../components/sections/Faq'
 import { GstRegistration } from '../components/sections/GstRegistration'
 import { Hero } from '../components/sections/Hero'
@@ -37,6 +38,7 @@ export function HomePage() {
       <MachiningBand />
       <IndustriesGrid preview />
       <SupportProcess />
+      <Downloads />
       <WhyChooseUs />
       <Faq faqs={homeFaqs} tone="tint" />
       <CtaBand />
@@ -56,6 +58,7 @@ export function ProductsPage() {
       <ProductCategories />
       <MachiningBand />
       <SupportProcess />
+      <Downloads />
       <CtaBand title="Can't Find What You Need?" text="Tell us the part, size or application. If it is a mechanical component for a machine, our team will check whether we can source it." />
     </>
   )

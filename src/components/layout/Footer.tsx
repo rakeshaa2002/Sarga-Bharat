@@ -1,8 +1,10 @@
+import { Download } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { Link } from 'react-router'
 import { bearingProducts, solutionSectors } from '../../data/bearings'
 import { productCategories } from '../../data/catalogue'
 import { company, whatsappLink } from '../../data/company'
+import { downloads } from '../../data/downloads'
 import { industries } from '../../data/industries'
 import { machining } from '../../data/machining'
 import { navigation } from '../../data/navigation'
@@ -126,6 +128,17 @@ export function Footer() {
                 GST certificate
               </ExternalLink>
             </li>
+            {downloads.map((file) => (
+              <li key={file.id} className="text-[13px]">
+                <a href={file.href} download={file.fileName} className="inline-flex items-center gap-1.5 text-cyan-400 hover:text-white">
+                  <Download aria-hidden="true" className="size-3.5 shrink-0" strokeWidth={2} />
+                  <span>
+                    <span className="sr-only">Download </span>
+                    {file.title} (PDF)
+                  </span>
+                </a>
+              </li>
+            ))}
           </ul>
         </div>
       </Container>

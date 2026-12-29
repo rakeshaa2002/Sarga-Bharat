@@ -157,6 +157,10 @@ export const numberFaqs: Faq[] = [
     a: 'It is the number of pieces NBC packs in one full case of that part number. It helps when planning bulk orders. Smaller quantities can be asked for in the enquiry.',
   },
   {
+    q: 'Can I download the NBC bearing catalogue as a PDF?',
+    a: 'Yes. The NBC Product Range Book, February 2023 edition, is on this page as a 36-page PDF of 7.3 MB. It has the same part numbers and case quantities as the finder, along with the vehicle tables and number codes.',
+  },
+  {
     q: 'Are all these NBC part numbers in stock?',
     a: 'The list is the range published by NBC, not a stock list. Send us the numbers and quantities you need and we will confirm availability, price and delivery.',
   },

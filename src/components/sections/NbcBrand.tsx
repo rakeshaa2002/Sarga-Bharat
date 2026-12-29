@@ -1,10 +1,12 @@
 import { m } from 'framer-motion'
 import { ArrowUpRight } from 'lucide-react'
 import { Link } from 'react-router'
+import { rangeBook } from '../../data/downloads'
 import { authenticityIcon as AuthenticityIcon, authenticitySteps, finderPath, nbcFacts, nbcTypes } from '../../data/nbc'
 import { inViewStagger, staggerItem } from '../../lib/motion'
 import { Container } from '../ui/Container'
 import { Counter } from '../ui/Counter'
+import { DownloadButton } from '../ui/DownloadButton'
 import { Reveal } from '../ui/Reveal'
 import { SectionHeading } from '../ui/SectionHeading'
 
@@ -19,6 +21,7 @@ export function NbcBrand() {
             eyebrow="The brand"
             title="About NBC Bearings"
             subtitle="NBC makes bearings for the automotive, industrial, railway and aerospace industries, with research and development centres in India, Slovakia and Germany."
+            aside={<DownloadButton file={rangeBook} label="Download Range Book" size="lg" />}
           />
         </Reveal>
 
