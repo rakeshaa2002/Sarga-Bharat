@@ -18,7 +18,7 @@ const stats: { value: ReactNode; label: string; text: string }[] = [
 /** Key figures directly under the hero. */
 export function StatsBand() {
   return (
-    <section aria-label="Sarga Bharath Industries at a glance" className="relative border-b border-steel-200 bg-white">
+    <section aria-label="Sarga Bharat Industries at a glance" className="relative border-b border-steel-200 bg-white">
       <Container>
         <m.dl {...inViewStagger} className="grid grid-cols-2 lg:grid-cols-4">
           {stats.map(({ value, label, text }, i) => (

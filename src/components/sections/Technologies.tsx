@@ -52,7 +52,7 @@ export function Technologies({ preview = false }: { preview?: boolean }) {
                 id={`tech-${id}`}
                 data-highlight
                 aria-labelledby={`tech-${id}-title`}
-                className="group flex h-full scroll-mt-4 flex-col rounded-lg border border-white/10 bg-white/[0.03] p-6 transition-[border-color,background-color,translate] duration-300 hover:-translate-y-1 hover:border-cyan-400/60 hover:bg-white/[0.06]"
+                className="group flex h-full scroll-mt-4 flex-col rounded-lg border border-white/10 bg-white/[0.03] p-6 transition-[border-color,background-color,translate] duration-300 hover:border-cyan-400/60 hover:bg-white/[0.06]"
               >
                 <span className="grid size-11 place-items-center rounded-md bg-cyan-400/10 text-cyan-400 ring-1 ring-cyan-400/25 transition-colors group-hover:bg-cyan-400 group-hover:text-navy-950">
                   <Icon aria-hidden="true" className="size-5" strokeWidth={1.75} />

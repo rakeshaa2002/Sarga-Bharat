@@ -208,7 +208,7 @@ function SectorList({ sector }: { sector: SolutionSector }) {
           Discuss your {sector.tabLabel.toLowerCase()} application
         </Button>
         <a
-          href={whatsappLink(`Hello Sarga Bharath Industries, I would like to discuss ${sector.tabLabel.toLowerCase()} bearings.`)}
+          href={whatsappLink(`Hello Sarga Bharat Industries, I would like to discuss ${sector.tabLabel.toLowerCase()} bearings.`)}
           target="_blank"
           rel="noopener noreferrer"
           className="inline-flex items-center justify-center gap-2 text-sm font-semibold text-[#15803d] hover:text-[#166534]"

@@ -60,7 +60,7 @@ export function NbcBrand() {
                         <span className="block text-base leading-snug font-bold text-navy-900 group-hover:text-blue-700">{t.name}</span>
                         <span className="mt-0.5 block text-sm leading-snug text-steel-600">{t.text}</span>
                       </span>
-                      <ArrowUpRight aria-hidden="true" className="mt-0.5 size-[18px] shrink-0 text-steel-400 transition-[color,translate] duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-orange-600" />
+                      <ArrowUpRight aria-hidden="true" className="mt-0.5 size-[18px] shrink-0 text-steel-400 transition-[color,translate] duration-300 group-hover:translate-x-0.5 group-hover:text-orange-600" />
                     </Link>
                   </m.li>
                 ))}

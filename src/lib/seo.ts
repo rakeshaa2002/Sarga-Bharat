@@ -32,7 +32,7 @@ export interface PageMeta {
   priority?: number
 }
 
-const brandKeywords = ['Sarga Bharath Industries', 'Sarga Bharat Industries', 'Bengaluru', 'Bangalore', 'India']
+const brandKeywords = ['Sarga Bharat Industries', 'Sarga Bharat Industries', 'Bengaluru', 'Bangalore', 'India']
 
 const faqSchema = (faqs: Faq[]) => ({
   '@context': 'https://schema.org',
@@ -58,34 +58,34 @@ const listSchema = (name: string, items: { name: string; path: string }[]) => ({
 
 const categoryMeta: Record<string, { title: string; description: string }> = {
   [NBC_BEARINGS_ID]: {
-    title: 'NBC Bearings Authorised Distributor in Bengaluru, India | Sarga Bharath',
+    title: 'NBC Bearings Authorised Distributor in Bengaluru, India | Sarga Bharat',
     description:
       'Authorised distributor of NBC bearings in Bengaluru: deep groove ball, angular contact, cylindrical, spherical, needle roller and thrust bearings, bore 5 mm to 500 mm+. Supplied across India.',
   },
   'timing-belts-pulleys': {
-    title: 'Timing Belts & Pulleys Supplier in India | HTD, GT, AT, T5, T10 | Sarga Bharath',
+    title: 'Timing Belts & Pulleys Supplier in India | HTD, GT, AT, T5, T10 | Sarga Bharat',
     description:
-      'Timing belts and timing pulleys in HTD, STD, RPP, AT and GT profiles, 2 to 14 mm pitch, widths up to 150 mm; pilot bore, taper lock and keyed pulleys. Sarga Bharath Industries, Bengaluru, supplying across India.',
+      'Timing belts and timing pulleys in HTD, STD, RPP, AT and GT profiles, 2 to 14 mm pitch, widths up to 150 mm; pilot bore, taper lock and keyed pulleys. Sarga Bharat Industries, Bengaluru, supplying across India.',
   },
   'rack-and-pinion': {
-    title: 'Rack and Pinion Supplier in India | Straight & Helical Gear Racks | Sarga Bharath',
+    title: 'Rack and Pinion Supplier in India | Straight & Helical Gear Racks | Sarga Bharat',
     description:
-      'Straight and helical racks and pinions, module 0.5 to 12, lengths up to 3,000 mm, hardened and ground up to DIN 6, for CNC machines, gantries and automation. Sarga Bharath Industries, Bengaluru, India.',
+      'Straight and helical racks and pinions, module 0.5 to 12, lengths up to 3,000 mm, hardened and ground up to DIN 6, for CNC machines, gantries and automation. Sarga Bharat Industries, Bengaluru, India.',
   },
   'pillow-block-bearing-units': {
     title: 'Pillow Block Bearings & Bearing Units Supplier in India | UCP, UCF, UCFL, UCT',
     description:
-      'Pillow block and flange bearing units: UCP, UCPH, UCF, UCFC, UCFL, UCT and UCPA, bore 12 mm to 140 mm, in cast iron, ductile iron or pressed steel housings. Sarga Bharath Industries, Bengaluru, supplying across India.',
+      'Pillow block and flange bearing units: UCP, UCPH, UCF, UCFC, UCFL, UCT and UCPA, bore 12 mm to 140 mm, in cast iron, ductile iron or pressed steel housings. Sarga Bharat Industries, Bengaluru, supplying across India.',
   },
   'machine-guideways': {
-    title: 'Linear Guideways & Machine Tool Guideways Supplier in India | Sarga Bharath',
+    title: 'Linear Guideways & Machine Tool Guideways Supplier in India | Sarga Bharat',
     description:
-      'Ball and roller type linear guideways (LM guides) in accuracy classes C to UP, and hardened and ground box and slide ways for CNC, VMC and HMC machines. Sarga Bharath Industries, Bengaluru, India.',
+      'Ball and roller type linear guideways (LM guides) in accuracy classes C to UP, and hardened and ground box and slide ways for CNC, VMC and HMC machines. Sarga Bharat Industries, Bengaluru, India.',
   },
   'cutting-tools': {
     title: 'Carbide Cutting Tools Supplier in India | End Mills, Drills, Inserts | Value Tools',
     description:
-      'Value Tools cutting tools: solid carbide end mills and drills, taps and thread mills, PCD / CBN inserts, milling cutters and boring tools, Ø 0.2 mm to 32 mm+, standard and special. Sarga Bharath Industries, Bengaluru.',
+      'Value Tools cutting tools: solid carbide end mills and drills, taps and thread mills, PCD / CBN inserts, milling cutters and boring tools, Ø 0.2 mm to 32 mm+, standard and special. Sarga Bharat Industries, Bengaluru.',
   },
 }
 
@@ -93,12 +93,12 @@ const sectorMeta: Record<string, { title: string; description: string }> = {
   automotive: {
     title: 'Automotive Bearings Supplier in India | Wheel Hub & Tapered Roller Bearings',
     description:
-      'Automotive bearings for two-wheelers, cars, commercial vehicles, tractors and EVs: wheel bearings and hub units, tapered roller assemblies, clutch release and water pump bearings. Sarga Bharath Industries, Bengaluru, supplying across India.',
+      'Automotive bearings for two-wheelers, cars, commercial vehicles, tractors and EVs: wheel bearings and hub units, tapered roller assemblies, clutch release and water pump bearings. Sarga Bharat Industries, Bengaluru, supplying across India.',
   },
   industrial: {
     title: 'Industrial Bearings Supplier in India | Motor, Gearbox & Conveyor Bearings',
     description:
-      'Industrial bearings for electric motors, gearboxes, conveyors, vibrating screens and heavy equipment, plus mounted bearing units. Sarga Bharath Industries, Bengaluru, supplying plants across India.',
+      'Industrial bearings for electric motors, gearboxes, conveyors, vibrating screens and heavy equipment, plus mounted bearing units. Sarga Bharat Industries, Bengaluru, supplying plants across India.',
   },
 }
 
@@ -108,7 +108,7 @@ const toolMeta: Record<NbcTool['id'], { title: string; description: string; keyw
   numbers: {
     title: 'NBC Bearing Number List & Part Finder | 6205, 6305, NU, UCP | India',
     description:
-      'Search 3,100+ NBC bearing part numbers with case quantities: 60, 62 and 63 series ball, taper, cylindrical, spherical, UC unit, wheel hub and clutch bearings. Quotes from Sarga Bharath, Bengaluru.',
+      'Search 3,100+ NBC bearing part numbers with case quantities: 60, 62 and 63 series ball, taper, cylindrical, spherical, UC unit, wheel hub and clutch bearings. Quotes from Sarga Bharat, Bengaluru.',
     keywords: ['NBC bearing number list', 'NBC bearing catalogue', 'NBC bearing catalogue PDF download', 'NBC bearing 6205', 'NBC 6305 bearing', 'NBC 6203 ZZ', 'NBC taper roller bearing 30205', 'NBC UCP 205', 'NBC 22220', 'bearing part number search India', 'NBC bearing price list enquiry'],
     jsonLd: [faqSchema(numberFaqs)],
   },
@@ -122,14 +122,14 @@ const toolMeta: Record<NbcTool['id'], { title: string; description: string; keyw
   codes: {
     title: 'Bearing Suffix & Prefix Meaning: ZZ, C3, LLU, RSS, W33 | NBC Decoder',
     description:
-      'Decode NBC bearing numbers: what ZZ, RSS, LLU, C3, C4, W33, NR, K and other prefixes and suffixes mean, with bore size and bearing type. Free tool from Sarga Bharath Industries, Bengaluru.',
+      'Decode NBC bearing numbers: what ZZ, RSS, LLU, C3, C4, W33, NR, K and other prefixes and suffixes mean, with bore size and bearing type. Free tool from Sarga Bharat Industries, Bengaluru.',
     keywords: ['bearing suffix meaning', 'bearing number meaning', 'what is C3 bearing', 'ZZ bearing meaning', 'LLU bearing meaning', 'RSS bearing', 'W33 bearing meaning', 'bearing number to bore size', 'NBC bearing codes'],
     jsonLd: [faqSchema(codeFaqs)],
   },
   grease: {
     title: 'NBC Bearing Grease Supplier in India | AP3 Lithium & Gel Grease Packs',
     description:
-      'NBC AP3 lithium base grease (NLGI 3) and NBC Gel multipurpose grease for bearings, in 100 g to 180 kg packs. Pack sizes, uses and handling advice. Enquire with Sarga Bharath Industries, Bengaluru.',
+      'NBC AP3 lithium base grease (NLGI 3) and NBC Gel multipurpose grease for bearings, in 100 g to 180 kg packs. Pack sizes, uses and handling advice. Enquire with Sarga Bharat Industries, Bengaluru.',
     keywords: ['NBC grease', 'NBC AP3 grease', 'NBC gel grease', 'bearing grease supplier India', 'lithium grease NLGI 3', 'multipurpose bearing grease', 'NBC grease 1 kg'],
     jsonLd: [faqSchema(greaseFaqs)],
   },
@@ -138,7 +138,7 @@ const toolMeta: Record<NbcTool['id'], { title: string; description: string; keyw
 export const pages: PageMeta[] = [
   {
     path: routes.home,
-    title: 'Bearings & Precision Mechanical Components Supplier in India | Sarga Bharath',
+    title: 'Bearings & Precision Mechanical Components Supplier in India | Sarga Bharat',
     description:
       'Authorised NBC bearings distributor in Bengaluru. Timing belts and pulleys, rack and pinion, pillow blocks, linear guideways, cutting tools and CNC machining, supplied to manufacturers across India.',
     keywords: [
@@ -164,9 +164,9 @@ export const pages: PageMeta[] = [
   },
   {
     path: routes.products,
-    title: 'Industrial Products: Bearings, Timing Belts, Guideways, Cutting Tools | Sarga Bharath',
+    title: 'Industrial Products: Bearings, Timing Belts, Guideways, Cutting Tools | Sarga Bharat',
     description:
-      'NBC bearings, timing belts and pulleys, rack and pinion systems, pillow block bearing units, machine guideways and Value Tools cutting tools from Sarga Bharath Industries, Bengaluru. Supply across India.',
+      'NBC bearings, timing belts and pulleys, rack and pinion systems, pillow block bearing units, machine guideways and Value Tools cutting tools from Sarga Bharat Industries, Bengaluru. Supply across India.',
     keywords: [
       'industrial products supplier India',
       'power transmission products',
@@ -185,8 +185,8 @@ export const pages: PageMeta[] = [
   },
   ...productCategories.map((c) => ({
     path: categoryPath(c.id),
-    title: categoryMeta[c.id]?.title ?? `${c.name} Supplier in India | Sarga Bharath`,
-    description: categoryMeta[c.id]?.description ?? `${c.intro} Sarga Bharath Industries, Bengaluru, supplying across India.`,
+    title: categoryMeta[c.id]?.title ?? `${c.name} Supplier in India | Sarga Bharat`,
+    description: categoryMeta[c.id]?.description ?? `${c.intro} Sarga Bharat Industries, Bengaluru, supplying across India.`,
     keywords: [...c.keywords, ...c.range.map(rangeLabel), ...brandKeywords],
     priority: 0.9,
     crumbs: [
@@ -218,8 +218,8 @@ export const pages: PageMeta[] = [
   })),
   ...bearingProducts.map((b) => ({
     path: bearingPath(b.id),
-    title: `${b.name} Supplier in India | ${isNbcType(b.id) ? 'NBC Bearings | ' : ''}Sarga Bharath`,
-    description: `${b.name}: ${b.summary} Enquire with Sarga Bharath Industries, authorised NBC bearings distributor in Bengaluru, for supply across India.`,
+    title: `${b.name} Supplier in India | ${isNbcType(b.id) ? 'NBC Bearings | ' : ''}Sarga Bharat`,
+    description: `${b.name}: ${b.summary} Enquire with Sarga Bharat Industries, authorised NBC bearings distributor in Bengaluru, for supply across India.`,
     keywords: [b.name, `${b.name} supplier India`, ...(isNbcType(b.id) ? [`NBC ${b.name}`] : []), ...nbc.keywords.slice(0, 3), ...brandKeywords],
     crumbs: [
       { name: 'Products', path: routes.products },
@@ -231,7 +231,7 @@ export const pages: PageMeta[] = [
     path: routes.machining,
     title: 'CNC & VMC Machining Services in India | Precision Machined Components',
     description:
-      '3, 4 and 5-axis CNC milling, CNC turning with live tooling, jigs and fixtures and sub-assemblies by Hyperprecision Components, to ±0.005 mm, from prototype to production. Enquire with Sarga Bharath Industries, Bengaluru.',
+      '3, 4 and 5-axis CNC milling, CNC turning with live tooling, jigs and fixtures and sub-assemblies by Hyperprecision Components, to ±0.005 mm, from prototype to production. Enquire with Sarga Bharat Industries, Bengaluru.',
     keywords: [...machining.keywords, ...machining.services.map((s) => s.name), ...brandKeywords],
     crumbs: [{ name: machining.shortName, path: routes.machining }],
     priority: 0.9,
@@ -259,7 +259,7 @@ export const pages: PageMeta[] = [
   },
   {
     path: routes.industries,
-    title: 'Industries We Serve in India | Automotive, Machine Tools, Aerospace | Sarga Bharath',
+    title: 'Industries We Serve in India | Automotive, Machine Tools, Aerospace | Sarga Bharat',
     description:
       'Industrial components, precision machining and engineering solutions for automotive, machine tools, packaging, electronics, textile, medical, defence, aerospace, automation, oil and gas, and power industries across India.',
     keywords: [...industries.map((i) => `${i.name.toLowerCase()} industry components`), 'industrial components supplier India', ...brandKeywords],
@@ -268,7 +268,7 @@ export const pages: PageMeta[] = [
   },
   ...solutionSectors.map((s) => ({
     path: sectorPath(s.id),
-    title: sectorMeta[s.id]?.title ?? `${s.title} in India | Sarga Bharath`,
+    title: sectorMeta[s.id]?.title ?? `${s.title} in India | Sarga Bharat`,
     description: sectorMeta[s.id]?.description ?? s.intro,
     keywords: [...s.items, `${s.tabLabel.toLowerCase()} bearings India`, ...brandKeywords],
     crumbs: [
@@ -278,23 +278,23 @@ export const pages: PageMeta[] = [
   })),
   {
     path: routes.technologies,
-    title: 'Insulated, Hybrid Ceramic & Sensor Bearings in India | Sarga Bharath',
+    title: 'Insulated, Hybrid Ceramic & Sensor Bearings in India | Sarga Bharat',
     description:
-      'Specialised bearing technologies: low-torque, electrically insulated, sensor-integrated, hybrid ceramic, corrosion-resistant and high-speed bearings. Sarga Bharath Industries, Bengaluru, serving India.',
+      'Specialised bearing technologies: low-torque, electrically insulated, sensor-integrated, hybrid ceramic, corrosion-resistant and high-speed bearings. Sarga Bharat Industries, Bengaluru, serving India.',
     keywords: ['insulated bearings', 'hybrid ceramic bearings', 'sensor bearings', 'low torque bearings', 'corrosion resistant bearings', ...brandKeywords],
     crumbs: [{ name: 'Technologies', path: routes.technologies }],
   },
   {
     path: routes.about,
-    title: 'About Sarga Bharath Industries | Industrial Products Distributor, Bengaluru',
+    title: 'About Sarga Bharat Industries | Industrial Products Distributor, Bengaluru',
     description:
-      'Sarga Bharath Industries is a Bengaluru distributor of industrial products: an authorised NBC bearings distributor with ISO 9001:2015 quality management, pan-India sales and service support and an expert technical team.',
+      'Sarga Bharat Industries is a Bengaluru distributor of industrial products: an authorised NBC bearings distributor with ISO 9001:2015 quality management, pan-India sales and service support and an expert technical team.',
     keywords: ['industrial distributor Bengaluru', 'authorised NBC bearings distributor', 'ISO 9001:2015', 'pan-India supply', ...brandKeywords],
     crumbs: [{ name: 'About Us', path: routes.about }],
   },
   {
     path: routes.contact,
-    title: 'Contact Sarga Bharath Industries, Bengaluru | Request a Quote on WhatsApp',
+    title: 'Contact Sarga Bharat Industries, Bengaluru | Request a Quote on WhatsApp',
     description:
       'Request a quote for bearings, timing belts, rack and pinion, guideways, cutting tools or CNC machining. Call or WhatsApp +91 84314 66700. Office on Tumkur Road, Nagasandra, Bengaluru 560073; supply across India.',
     keywords: ['bearing supplier contact Bengaluru', 'request a quote', 'Nagasandra', 'Tumkur Road', 'Peenya', ...brandKeywords],
@@ -304,7 +304,7 @@ export const pages: PageMeta[] = [
 
 export const notFoundMeta: PageMeta = {
   path: '/404',
-  title: 'Page Not Found | Sarga Bharath Industries',
+  title: 'Page Not Found | Sarga Bharat Industries',
   description: 'The page you were looking for could not be found. Browse our product range or contact our Bengaluru team.',
 }
 

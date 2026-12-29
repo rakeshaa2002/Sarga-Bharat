@@ -33,7 +33,7 @@ export function About() {
               />
             </div>
             <span aria-hidden="true" className="absolute -right-3 -bottom-3 -z-10 size-32 rounded-xl border-2 border-orange-500/60" />
-            <figcaption className="float-slow absolute -bottom-5 left-5 rounded-lg bg-navy-900 px-5 py-3.5 text-white shadow-raised">
+            <figcaption className="absolute -bottom-5 left-5 rounded-lg bg-navy-900 px-5 py-3.5 text-white shadow-raised">
               <span className="block text-[11px] font-semibold tracking-wider text-cyan-400 uppercase">{company.motto}</span>
               <span className="mt-0.5 block text-sm font-bold">{company.tagline}</span>
             </figcaption>

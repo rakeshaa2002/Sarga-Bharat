@@ -160,7 +160,7 @@
     animation: whatsapp-ping 2.4s cubic-bezier(0, 0, 0.2, 1) 1.2s 3;
   }
 
-  /* Section label with the slanted bar used on the brochure's section headings */
+  /* Section label, marked with a small square as callouts are on a drawing */
   .eyebrow {
     display: inline-flex;
     align-items: center;
@@ -173,11 +173,9 @@
   }
   .eyebrow::before {
     content: '';
-    width: 1.5rem;
-    height: 0.6rem;
+    width: 0.5rem;
+    height: 0.5rem;
     background: var(--color-orange-500);
-    transform: skewX(-24deg);
-    border-radius: 1px;
   }
   .on-dark .eyebrow {
     color: var(--color-cyan-400);

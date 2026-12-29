@@ -4,12 +4,12 @@ import { company } from './company'
 /** General questions answered on the home page, from the brochure and the company's registration details. */
 export const homeFaqs: Faq[] = [
   {
-    q: 'What does Sarga Bharath Industries supply?',
+    q: 'What does Sarga Bharat Industries supply?',
     a: 'Precision mechanical components for industry: NBC bearings, timing belts and pulleys, rack and pinion systems, pillow blocks and bearing units, machine guideways and Value Tools cutting tools, along with CNC / VMC machining services from Hyperprecision Components.',
   },
   {
-    q: 'Is Sarga Bharath Industries an authorised distributor of NBC bearings?',
-    a: 'Yes. Sarga Bharath Industries is an Authorised Distributor of NBC Bearings, supplying ball, roller, needle and thrust bearings for bores from 5 mm to 500 mm and above.',
+    q: 'Is Sarga Bharat Industries an authorised distributor of NBC bearings?',
+    a: 'Yes. Sarga Bharat Industries is an Authorised Distributor of NBC Bearings, supplying ball, roller, needle and thrust bearings for bores from 5 mm to 500 mm and above.',
   },
   {
     q: 'Do you supply outside Bengaluru?',

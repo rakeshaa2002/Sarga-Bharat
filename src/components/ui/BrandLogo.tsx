@@ -2,12 +2,12 @@ import type { ComponentPropsWithoutRef } from 'react'
 import { company } from '../../data/company'
 
 /*
- * Logo assets are cut from the official Sarga Bharath Industries artwork (see README > Brand assets).
+ * Logo assets are cut from the official Sarga Bharat Industries artwork (see README > Brand assets).
  * They have transparent backgrounds and are designed for white or very light surfaces.
  */
-const LOCKUP = { src: '/images/brand/sarga-bharath-lockup.webp', width: 931, height: 116 }
-const FULL = { src: '/images/brand/sarga-bharath-logo.webp', width: 520, height: 315 }
-const MARK = { src: '/images/brand/sarga-bharath-mark.webp', width: 167, height: 80 }
+const LOCKUP = { src: '/images/brand/sarga-bharat-lockup.webp', width: 931, height: 116 }
+const FULL = { src: '/images/brand/sarga-bharat-logo.webp', width: 520, height: 315 }
+const MARK = { src: '/images/brand/sarga-bharat-mark.webp', width: 167, height: 80 }
 
 /** The "SR" monogram with the tricolour swoosh and gear, used where the full name appears as text beside it. */
 export function BrandMark({ className = 'h-8 w-auto' }: { className?: string }) {
@@ -43,7 +43,7 @@ export function BrandLogo({ variant = 'light', className = '', ...props }: Brand
     <span className={`inline-flex ${className}`} {...props}>
       <img
         src={LOCKUP.src}
-        srcSet={`/images/brand/sarga-bharath-lockup-480.webp 480w, ${LOCKUP.src} ${LOCKUP.width}w`}
+        srcSet={`/images/brand/sarga-bharat-lockup-480.webp 480w, ${LOCKUP.src} ${LOCKUP.width}w`}
         sizes="(min-width: 1280px) 369px, (min-width: 640px) 337px, 257px"
         width={LOCKUP.width}
         height={LOCKUP.height}

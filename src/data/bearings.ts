@@ -10,7 +10,7 @@ import {
 import type { BearingSectionKey } from './bearing-sections'
 
 /*
- * Sarga Bharath Industries bearing portfolio. The bearings are supplied from NBC, of which the company is
+ * Sarga Bharat Industries bearing portfolio. The bearings are supplied from NBC, of which the company is
  * an authorised distributor (see catalogue.ts for the brochure's bearing page).
  * Product, solution and technology names are the company's own list. The one-line descriptions of
  * each bearing type are general engineering definitions, not performance claims.
@@ -138,7 +138,7 @@ export const bearingProducts: BearingProduct[] = [
     summary: 'Four rows of rollers for the very heavy loads found on rolling-mill roll necks and similar duties.',
     section: 'four-row',
     imageAlt: 'Cutaway render of a four-row cylindrical roller bearing',
-    imageCredit: { author: 'Sarga Bharath Industries', license: 'Own work' },
+    imageCredit: { author: 'Sarga Bharat Industries', license: 'Own work' },
   },
 ]
 

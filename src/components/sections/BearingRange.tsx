@@ -97,7 +97,7 @@ export function BearingRange({ preview = false }: { preview?: boolean }) {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={revealViewport(8)}
                   transition={{ duration: 0.6, delay: (i % 4) * 0.07, ease: [0.22, 1, 0.36, 1] }}
-                  className="group relative flex h-full scroll-mt-4 flex-col rounded-lg border border-steel-200 bg-white transition-[border-color,box-shadow,translate] duration-300 hover:-translate-y-1 hover:border-blue-600/50 hover:shadow-raised"
+                  className="group relative flex h-full scroll-mt-4 flex-col rounded-lg border border-steel-200 bg-white transition-[border-color,box-shadow,translate] duration-300 hover:border-blue-600/50 hover:shadow-raised"
                 >
                   <div className="relative aspect-[5/4] overflow-hidden rounded-t-lg border-b border-steel-200 bg-white">
                     <img

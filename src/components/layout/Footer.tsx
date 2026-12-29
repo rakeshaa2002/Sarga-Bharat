@@ -146,7 +146,7 @@ export function Footer() {
       <div className="border-t border-white/10">
         <Container className="flex flex-col gap-3 py-6 text-[13px] text-steel-400 sm:flex-row sm:items-center sm:justify-between">
           <p>
-            © {year} {company.name} All rights reserved.
+            © {year} {company.name}. All rights reserved.
           </p>
           <p>
             {company.motto} · {company.tagline}

@@ -73,7 +73,7 @@ export function Hero() {
         <m.div variants={intro} initial="hidden" animate="show">
           <m.p
             variants={rise}
-            className="inline-flex items-center gap-2.5 rounded-full border border-white/20 bg-white/10 px-3.5 py-1.5 text-xs font-semibold text-white backdrop-blur-sm"
+            className="inline-flex items-center gap-2.5 text-[13px] font-semibold tracking-wide text-steel-200"
           >
             <span aria-hidden="true" className="flex h-3 w-4.5 flex-col overflow-hidden rounded-[2px] ring-1 ring-navy-900/10">
               <span className="flex-1 bg-[#ff9933]" />
@@ -328,7 +328,7 @@ function HeroDrawing() {
               transition={{ duration: 1.6, ease: [0.22, 1, 0.36, 1] }}
               className="h-full w-full object-cover object-center"
             />
-            <span className="float-slow absolute bottom-3 left-3 flex items-center gap-2.5 rounded-md bg-white/95 px-3 py-2 shadow-raised ring-1 ring-navy-900/10 backdrop-blur-sm sm:bottom-4 sm:left-4">
+            <span className="absolute bottom-3 left-3 flex items-center gap-2.5 rounded-md bg-white/95 px-3 py-2 shadow-raised ring-1 ring-navy-900/10 backdrop-blur-sm sm:bottom-4 sm:left-4">
               <span aria-hidden="true" className="grid size-8 place-items-center rounded-full bg-navy-900 text-white">
                 <Award className="size-4" strokeWidth={2} />
               </span>

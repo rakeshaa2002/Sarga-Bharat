@@ -26,7 +26,7 @@ export function MachiningBand() {
                 className="aspect-[7/5] transition-transform duration-[1.2s] ease-out group-hover:scale-105"
               />
             </div>
-            <figcaption className="float-slow absolute -right-2 -bottom-6 rounded-lg bg-navy-900 px-5 py-4 text-white shadow-raised sm:right-6">
+            <figcaption className="absolute -right-2 -bottom-6 rounded-lg bg-navy-900 px-5 py-4 text-white shadow-raised sm:right-6">
               <span className="block text-2xl leading-none font-bold [font-stretch:85%]">±0.005 mm</span>
               <span className="mt-1.5 block text-xs text-steel-300">Tolerance, by part geometry and process</span>
             </figcaption>
@@ -63,7 +63,7 @@ export function MachiningBand() {
               Explore Machining Services <ArrowRight aria-hidden="true" className="size-4" />
             </ButtonLink>
             <a
-              href={whatsappLink('Hello Sarga Bharath Industries, I would like a quote for CNC / VMC machined components. I will share the drawing.')}
+              href={whatsappLink('Hello Sarga Bharat Industries, I would like a quote for CNC / VMC machined components. I will share the drawing.')}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center justify-center gap-2 py-2 text-[15px] font-semibold text-[#15803d] hover:text-[#166534]"

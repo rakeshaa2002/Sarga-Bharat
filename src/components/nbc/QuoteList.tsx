@@ -96,7 +96,7 @@ export function QuoteList({ picked, onQuantity, onRemove, onClear }: QuoteListPr
             </ul>
             <div className="mt-4 grid gap-2.5">
               <a
-                href={whatsappLink(`Hello Sarga Bharath Industries, please send a quotation for these NBC bearings:\n${lines}`)}
+                href={whatsappLink(`Hello Sarga Bharat Industries, please send a quotation for these NBC bearings:\n${lines}`)}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex h-11 items-center justify-center gap-2 rounded bg-[#15803d] px-5 text-[15px] font-semibold text-white transition-colors hover:bg-[#166534]"

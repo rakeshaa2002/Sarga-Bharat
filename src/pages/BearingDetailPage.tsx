@@ -111,7 +111,7 @@ export function BearingDetailPage() {
                 Request a Quote
               </ButtonLink>
               <a
-                href={whatsappLink(`Hello Sarga Bharath Industries, I would like a quote for ${bearing.name}.`)}
+                href={whatsappLink(`Hello Sarga Bharat Industries, I would like a quote for ${bearing.name}.`)}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex h-13 items-center justify-center gap-2 rounded bg-[#15803d] px-6 font-semibold text-white transition-colors hover:bg-[#166534]"
@@ -166,7 +166,7 @@ export function BearingDetailPage() {
               <m.li key={b.id} variants={staggerItem}>
                 <Link
                   to={bearingPath(b.id)}
-                  className="group block h-full overflow-hidden rounded-lg border border-steel-200 bg-white transition-[border-color,box-shadow,translate] duration-300 hover:-translate-y-1 hover:border-blue-600/50 hover:shadow-raised"
+                  className="group block h-full overflow-hidden rounded-lg border border-steel-200 bg-white transition-[border-color,box-shadow,translate] duration-300 hover:border-blue-600/50 hover:shadow-raised"
                 >
                   <img
                     src={`/images/bearings/${b.id}-300.webp`}

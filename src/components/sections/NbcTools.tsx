@@ -81,7 +81,7 @@ export function NbcTools() {
             <m.li key={id} variants={staggerItem}>
               <Link
                 to={href}
-                className="group flex h-full flex-col rounded-lg border border-white/10 bg-white/[0.05] p-6 transition-[border-color,background-color,translate] duration-300 hover:-translate-y-1 hover:border-cyan-400/60 hover:bg-white/[0.09]"
+                className="group flex h-full flex-col rounded-lg border border-white/10 bg-white/[0.05] p-6 transition-[border-color,background-color,translate] duration-300 hover:border-cyan-400/60 hover:bg-white/[0.09]"
               >
                 <span className="flex items-center justify-between">
                   <span className="grid size-11 place-items-center rounded-md bg-white/10 text-cyan-400 ring-1 ring-white/15 transition-colors duration-300 group-hover:bg-orange-600 group-hover:text-white">

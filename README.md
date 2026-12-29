@@ -1,6 +1,6 @@
-# Sarga Bharath Industries Pvt. Ltd. — Website
+# Sarga Bharat Industries — Website
 
-A multi-page corporate website for Sarga Bharath Industries ("From Indian to Indians · Make in India | Built for
+A multi-page corporate website for Sarga Bharat Industries ("From Indian to Indians · Make in India | Built for
 the World"). It presents the company's product range (NBC bearings, timing belts and pulleys, rack and pinion,
 pillow blocks and bearing units, machine guideways, cutting tools), its CNC / VMC machining services and the
 industries it serves, and invites B2B enquiries by form or WhatsApp.
@@ -87,7 +87,8 @@ part number list does not slow down the rest of the site. They are still pre-ren
 Categories and bearing types share the `/products/<id>` address space, so their ids must not clash.
 Addresses and page links are defined in `src/lib/routes.ts`; the routes in `src/App.tsx`.
 
-A floating WhatsApp button (bottom right) opens a chat with **+91 84314 66700** with a pre-filled greeting.
+A floating WhatsApp button (bottom right) opens a chat with **+91 84314 66700** with a pre-filled greeting. A floating Call now button above it
+dials the same number.
 
 ```
 src/
@@ -120,7 +121,7 @@ src/
 scripts/prerender.mjs          writes the static HTML for each page, sitemap.xml and robots.txt
 public/
   images/photos/               responsive WebP photographs
-  images/brand/                Sarga Bharath logo: header lockup, full logo, monogram
+  images/brand/                Sarga Bharat logo: header lockup, full logo, monogram
 ```
 
 ## Editing content
@@ -205,7 +206,8 @@ and SEO; mobile Performance 90, Accessibility 100, Best Practices 100, SEO 100.
 
 ## Image sources
 
-- **Logo** is the supplied Sarga Bharath Industries artwork, cut into a header lockup, the full logo (footer, and PNG
+- **Logo** is the supplied Sarga Bharat Industries artwork, edited (December 2026) to read "Sarga Bharat Industries" without
+  "Pvt. Ltd.", as the company asked, cut into a header lockup, the full logo (footer, and PNG
   for structured data) and the monogram (hero). The favicon, Apple touch icon and `og-image.jpg` use the same
   artwork. The cut-outs are for white or very light backgrounds, since the white stripe of the swoosh is transparent.
 - **Drawings** are original SVG illustrations (`BearingSectionDrawing`, `BearingSpinner`, `MechanismArt`,

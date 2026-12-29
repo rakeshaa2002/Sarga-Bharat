@@ -28,7 +28,7 @@ export function Capabilities() {
             <m.li
               key={title}
               variants={staggerItem}
-              className="group relative overflow-hidden rounded-lg border border-steel-200 bg-white p-6 transition-[border-color,box-shadow,translate] duration-300 hover:-translate-y-1 hover:border-blue-600/50 hover:shadow-raised sm:p-7"
+              className="group relative overflow-hidden rounded-lg border border-steel-200 bg-white p-6 transition-[border-color,box-shadow,translate] duration-300 hover:border-blue-600/50 hover:shadow-raised sm:p-7"
             >
               <span aria-hidden="true" className="absolute top-4 right-5 text-5xl leading-none font-bold text-steel-100 tabular-nums transition-colors duration-300 group-hover:text-blue-50">
                 {i + 1}

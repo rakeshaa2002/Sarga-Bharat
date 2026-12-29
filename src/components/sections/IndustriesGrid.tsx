@@ -2,7 +2,7 @@ import { m } from 'framer-motion'
 import { ArrowRight } from 'lucide-react'
 import { Link } from 'react-router'
 import { industries, industriesTagline } from '../../data/industries'
-import { inViewStagger, staggerItem } from '../../lib/motion'
+import { inViewStagger, staggerItem, shutterItem } from '../../lib/motion'
 import { industryPath, routes } from '../../lib/routes'
 import { ButtonLink } from '../ui/Button'
 import { Container } from '../ui/Container'
@@ -40,15 +40,14 @@ export function IndustriesGrid({ preview = false }: { preview?: boolean }) {
           <m.ul {...inViewStagger} className="mt-12 grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 lg:grid-cols-4">
             {industries.map(({ id, name, icon: Icon, image, alt }) => (
               <m.li key={id} variants={staggerItem}>
-                <Link to={industryPath(id)} className="group relative block aspect-[4/3] overflow-hidden rounded-lg bg-navy-900 sm:aspect-[16/10]">
+                <Link to={industryPath(id)} className="group relative block aspect-[4/3] overflow-hidden rounded-md bg-navy-900 sm:aspect-[16/10]">
                   <Photo name={image} widths={[400, 720]} sizes={photoSizes} alt={alt} className="transition-transform duration-[900ms] ease-out group-hover:scale-110" />
                   <span className="absolute inset-0 bg-gradient-to-t from-navy-950/95 via-navy-950/35 to-transparent transition-opacity duration-300 group-hover:from-navy-950" />
                   <span className="absolute inset-x-0 bottom-0 flex items-center gap-2.5 p-3 text-white sm:p-4">
-                    <span className="grid size-8 shrink-0 place-items-center rounded-md bg-white/15 ring-1 ring-white/25 backdrop-blur-sm transition-colors duration-300 group-hover:bg-orange-600 group-hover:ring-orange-600">
-                      <Icon aria-hidden="true" className="size-4" strokeWidth={1.75} />
-                    </span>
+                    <Icon aria-hidden="true" className="size-4 shrink-0 text-orange-400" strokeWidth={2} />
                     <span className="text-sm leading-tight font-bold sm:text-base">{name}</span>
                   </span>
+                  <m.span aria-hidden="true" variants={shutterItem} className="absolute inset-0 origin-top bg-navy-900" />
                 </Link>
               </m.li>
             ))}
@@ -61,7 +60,7 @@ export function IndustriesGrid({ preview = false }: { preview?: boolean }) {
                   id={`industry-${id}`}
                   data-highlight
                   aria-labelledby={`industry-${id}-title`}
-                  className="group flex h-full scroll-mt-4 flex-col overflow-hidden rounded-lg border border-steel-200 bg-white transition-[border-color,box-shadow,translate] duration-300 hover:-translate-y-1 hover:border-blue-600/50 hover:shadow-raised"
+                  className="group flex h-full scroll-mt-4 flex-col overflow-hidden rounded-lg border border-steel-200 bg-white transition-[border-color,box-shadow,translate] duration-300 hover:border-blue-600/50 hover:shadow-raised"
                 >
                   <div className="relative aspect-[2/1] overflow-hidden bg-navy-900">
                     <Photo name={image} widths={[400, 720]} sizes={photoSizes} alt={alt} className="transition-transform duration-[900ms] ease-out group-hover:scale-110" />

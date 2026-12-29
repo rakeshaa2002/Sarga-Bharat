@@ -1,5 +1,5 @@
 {
-  "name": "sarga-bharath-industries-website",
+  "name": "sarga-bharat-industries-website",
   "private": true,
   "version": "1.0.0",
   "type": "module",
@@ -29,5 +29,5 @@
     "typescript": "~6.0.3",
     "vite": "^8.3.4"
   },
-  "description": "Corporate website for Sarga Bharath Industries Pvt. Ltd."
+  "description": "Corporate website for Sarga Bharat Industries"
 }

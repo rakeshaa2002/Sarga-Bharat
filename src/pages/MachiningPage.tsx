@@ -18,7 +18,7 @@ import { machining } from '../data/machining'
 import { ease, inViewStagger, staggerItem } from '../lib/motion'
 import { routes } from '../lib/routes'
 
-const drawingMessage = 'Hello Sarga Bharath Industries, I would like a quote for CNC / VMC machined components. I will share the drawing.'
+const drawingMessage = 'Hello Sarga Bharat Industries, I would like a quote for CNC / VMC machined components. I will share the drawing.'
 
 /** CNC / VMC machining services from the Hyperprecision Components page of the brochure. */
 export function MachiningPage() {
@@ -93,7 +93,7 @@ export function MachiningPage() {
         <Container className="grid items-center gap-12 lg:grid-cols-[minmax(0,6fr)_minmax(0,6fr)] lg:gap-16">
           <Reveal>
             <figure className="relative">
-              <div className="group sheen overflow-hidden rounded-xl border border-steel-200 bg-steel-100 shadow-tile">
+              <div className="group overflow-hidden rounded-xl border border-steel-200 bg-steel-100 shadow-tile">
                 <Photo
                   name={machining.image}
                   widths={[480, 800, 1200]}
@@ -146,7 +146,7 @@ export function MachiningPage() {
           <m.ul {...inViewStagger} className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {machining.services.map((service, i) => (
               <m.li key={service.name} variants={staggerItem}>
-                <article className="group flex h-full flex-col overflow-hidden rounded-lg border border-steel-200 bg-white transition-[border-color,box-shadow,translate] duration-300 hover:-translate-y-1 hover:border-blue-600/50 hover:shadow-raised">
+                <article className="group flex h-full flex-col overflow-hidden rounded-lg border border-steel-200 bg-white transition-[border-color,box-shadow,translate] duration-300 hover:border-blue-600/50 hover:shadow-raised">
                   <div className="relative overflow-hidden bg-navy-900">
                     <Photo
                       name={service.image}
@@ -237,7 +237,7 @@ export function MachiningPage() {
               <m.li
                 key={title}
                 variants={staggerItem}
-                className="group rounded-lg border border-white/10 bg-white/[0.04] p-6 transition-[border-color,background-color,translate] duration-300 hover:-translate-y-1 hover:border-cyan-400/60 hover:bg-white/[0.08]"
+                className="group rounded-lg border border-white/10 bg-white/[0.04] p-6 transition-[border-color,background-color,translate] duration-300 hover:border-cyan-400/60 hover:bg-white/[0.08]"
               >
                 <span className="grid size-12 place-items-center rounded-md bg-white/10 text-cyan-400 ring-1 ring-white/15 transition-colors duration-300 group-hover:bg-orange-600 group-hover:text-white group-hover:ring-orange-600">
                   <Icon aria-hidden="true" className="size-6" strokeWidth={1.6} />
@@ -295,7 +295,7 @@ export function MachiningPage() {
               <m.li
                 key={point.title}
                 variants={staggerItem}
-                className="group rounded-lg border border-steel-200 bg-white p-6 transition-[border-color,box-shadow,translate] duration-300 hover:-translate-y-1 hover:border-blue-600/50 hover:shadow-raised"
+                className="group rounded-lg border border-steel-200 bg-white p-6 transition-[border-color,box-shadow,translate] duration-300 hover:border-blue-600/50 hover:shadow-raised"
               >
                 <span aria-hidden="true" className="text-4xl leading-none font-bold text-blue-700/20 tabular-nums transition-colors duration-300 group-hover:text-orange-500">
                   {String(i + 1).padStart(2, '0')}

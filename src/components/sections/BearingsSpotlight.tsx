@@ -23,10 +23,6 @@ export function BearingsSpotlight() {
   return (
     <section aria-labelledby="nbc-title" className="on-dark relative overflow-hidden bg-navy-950 py-20 text-white lg:py-28">
       <div aria-hidden="true" className="blueprint-grid pointer-events-none absolute inset-0 opacity-70" />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -bottom-48 -left-40 size-[560px] rounded-full bg-[radial-gradient(closest-side,rgb(45_184_234/0.14),transparent)]"
-      />
       <Container className="relative grid gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
         <div>
           <Reveal>
@@ -65,11 +61,11 @@ export function BearingsSpotlight() {
             <m.li key={item.name} variants={staggerItem}>
               <Link
                 to={item.href ?? categoryPath(nbc.id)}
-                className="group flex h-full flex-col rounded-lg border border-white/10 bg-white/[0.04] p-5 transition-[border-color,background-color,translate] duration-300 hover:-translate-y-1 hover:border-cyan-400/60 hover:bg-white/[0.08] sm:p-6"
+                className="group flex h-full flex-col rounded-lg border border-white/10 bg-white/[0.04] p-5 transition-[border-color,background-color,translate] duration-300 hover:border-cyan-400/60 hover:bg-white/[0.08] sm:p-6"
               >
                 <span className="flex items-center justify-between">
                   <span className="text-sm font-bold text-cyan-400 tabular-nums">{String(i + 1).padStart(2, '0')}</span>
-                  <ArrowUpRight aria-hidden="true" className="size-5 text-steel-400 transition-[color,translate] duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-orange-400" />
+                  <ArrowUpRight aria-hidden="true" className="size-5 text-steel-400 transition-[color,translate] duration-300 group-hover:translate-x-0.5 group-hover:text-orange-400" />
                 </span>
                 <span className="mt-4 block text-lg leading-snug font-bold text-white">{item.name}</span>
                 <span className="mt-1.5 block text-sm leading-relaxed text-steel-300">{item.text}</span>

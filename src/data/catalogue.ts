@@ -33,7 +33,7 @@ import {
 } from 'lucide-react'
 
 /*
- * Product portfolio of Sarga Bharath Industries, from the company brochure (December 2026). Details of the NBC range
+ * Product portfolio of Sarga Bharat Industries, from the company brochure (December 2026). Details of the NBC range
  * from NBC's own Product Range Book are in nbc.ts and the nbc-*.ts files.
  *
  * Taglines, introductions, key benefits, product ranges, technical tables, applications and feature lists are
@@ -201,8 +201,8 @@ export const productCategories: ProductCategory[] = [
     enquiryHint: 'the bearing number (or bore, outside diameter and width), seals or shields, clearance, quantity and the application',
     faqs: [
       {
-        q: 'Is Sarga Bharath Industries an authorised distributor of NBC bearings?',
-        a: 'Yes. Sarga Bharath Industries is an Authorised Distributor of NBC Bearings and supplies the range to manufacturers across India from its office in Bengaluru.',
+        q: 'Is Sarga Bharat Industries an authorised distributor of NBC bearings?',
+        a: 'Yes. Sarga Bharat Industries is an Authorised Distributor of NBC Bearings and supplies the range to manufacturers across India from its office in Bengaluru.',
       },
       {
         q: 'Which NBC bearing types and sizes do you supply?',

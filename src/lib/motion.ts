@@ -5,12 +5,21 @@ export const ease = [0.22, 1, 0.36, 1] as const
 /** Variants for grids whose items enter one after another (parent: `stagger`, children: `staggerItem`). */
 export const stagger: Variants = {
   hidden: {},
-  show: { transition: { staggerChildren: 0.07, delayChildren: 0.05 } },
+  show: { transition: { staggerChildren: 0.06, delayChildren: 0.05 } },
 }
 
 export const staggerItem: Variants = {
-  hidden: { opacity: 0, y: 22 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.6, ease } },
+  hidden: { opacity: 0, y: 12 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.5, ease } },
+}
+
+/**
+ * A panel over a picture that rises away like a shutter, played by the same parent as `staggerItem`. The panel
+ * covers the picture rather than clipping it, so lazy loading still sees the picture and loads it in time.
+ */
+export const shutterItem: Variants = {
+  hidden: { scaleY: 1 },
+  show: { scaleY: 0, transition: { duration: 0.9, ease } },
 }
 
 /**

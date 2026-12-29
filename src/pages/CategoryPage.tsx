@@ -41,7 +41,7 @@ export function CategoryPage({ category }: { category: ProductCategory }) {
   const index = productCategories.findIndex((c) => c.id === category.id)
   // the next three families, wrapping round the list
   const related = [1, 2, 3].map((step) => productCategories[(index + step) % productCategories.length])
-  const whatsapp = whatsappLink(`Hello Sarga Bharath Industries, I would like a quote for ${category.name}.`)
+  const whatsapp = whatsappLink(`Hello Sarga Bharat Industries, I would like a quote for ${category.name}.`)
   const tint = (alternate: boolean) => (alternate ? 'bg-steel-50' : 'bg-white')
 
   return (
@@ -87,7 +87,7 @@ export function CategoryPage({ category }: { category: ProductCategory }) {
         <Container className="grid items-center gap-12 lg:grid-cols-[minmax(0,6fr)_minmax(0,6fr)] lg:gap-16">
           <Reveal>
             <figure className="relative">
-              <div className="group sheen overflow-hidden rounded-xl border border-steel-200 bg-steel-100 shadow-tile">
+              <div className="group overflow-hidden rounded-xl border border-steel-200 bg-steel-100 shadow-tile">
                 <Photo
                   name={category.image}
                   widths={[480, 800, 1200]}
@@ -160,7 +160,7 @@ export function CategoryPage({ category }: { category: ProductCategory }) {
           <m.ul {...inViewStagger} className={`mt-10 grid gap-5 ${columns[category.range.length] ?? 'sm:grid-cols-2 lg:grid-cols-3'}`}>
             {category.range.map((item, i) => (
               <m.li key={item.name} variants={staggerItem}>
-                <article className="group relative flex h-full flex-col rounded-lg border border-steel-200 bg-white p-6 transition-[border-color,box-shadow,translate] duration-300 hover:-translate-y-1 hover:border-blue-600/50 hover:shadow-raised">
+                <article className="group relative flex h-full flex-col rounded-lg border border-steel-200 bg-white p-6 transition-[border-color,box-shadow,translate] duration-300 hover:border-blue-600/50 hover:shadow-raised">
                   <span aria-hidden="true" className="absolute inset-x-0 top-0 h-1 origin-left scale-x-0 rounded-t-lg bg-orange-500 transition-transform duration-500 group-hover:scale-x-100" />
                   <div className="flex items-start justify-between gap-3">
                     <span className="text-sm font-bold text-blue-700 tabular-nums">{String(i + 1).padStart(2, '0')}</span>
@@ -190,7 +190,7 @@ export function CategoryPage({ category }: { category: ProductCategory }) {
                     {item.href ? (
                       <span className="inline-flex items-center gap-1.5 font-semibold text-blue-700">
                         View details
-                        <ArrowUpRight aria-hidden="true" className="size-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                        <ArrowUpRight aria-hidden="true" className="size-4 transition-transform duration-300 group-hover:translate-x-0.5" />
                       </span>
                     ) : (
                       <EnquireLink interest={rangeLabel(item)} label={`Enquire now about ${item.name}`}>
@@ -329,7 +329,7 @@ export function CategoryPage({ category }: { category: ProductCategory }) {
               <m.li
                 key={point.title}
                 variants={staggerItem}
-                className={`group relative overflow-hidden rounded-lg border border-steel-200 p-6 transition-[border-color,box-shadow,translate] duration-300 hover:-translate-y-1 hover:border-blue-600/50 hover:shadow-raised ${tint(isBearings)}`}
+                className={`group relative overflow-hidden rounded-lg border border-steel-200 p-6 transition-[border-color,box-shadow,translate] duration-300 hover:border-blue-600/50 hover:shadow-raised ${tint(isBearings)}`}
               >
                 <span aria-hidden="true" className="text-4xl leading-none font-bold text-blue-700/20 tabular-nums transition-colors duration-300 group-hover:text-orange-500">
                   {String(i + 1).padStart(2, '0')}

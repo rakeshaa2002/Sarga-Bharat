@@ -14,15 +14,15 @@ import {
 /**
  * Company information shown across the site.
  *
- * Name, monogram and the first two taglines come from the Sarga Bharath Industries logo. The profile,
+ * Name, monogram and the first two taglines come from the Sarga Bharat Industries logo. The profile,
  * credentials, capabilities and strengths are taken from the company brochure (December 2026). The product
  * portfolio is in catalogue.ts, bearings.ts, machining.ts and industries.ts. Do not add claims (years in
  * business, certifications, customer names, statistics) unless they have been confirmed by the company.
  */
 
 export const company = {
-  name: 'Sarga Bharath Industries Pvt. Ltd.',
-  shortName: 'Sarga Bharath',
+  name: 'Sarga Bharat Industries',
+  shortName: 'Sarga Bharat',
   // taglines as written on the logo
   motto: 'From Indian to Indians',
   tagline: 'Make in India | Built for the World',
@@ -33,7 +33,7 @@ export const company = {
   promise: 'Your Growth is Our Commitment',
   closing: 'Building a Stronger Industry Together',
   profile: [
-    'Sarga Bharath Industries is a trusted distributor of high-quality industrial products, committed to delivering reliable solutions and exceptional service to manufacturers across India.',
+    'Sarga Bharat Industries is a trusted distributor of high-quality industrial products, committed to delivering reliable solutions and exceptional service to manufacturers across India.',
     'With a strong focus on precision, performance and partnership, we bridge the gap between global technology and local industries.',
   ],
   // company statements, in the company's own words
@@ -83,7 +83,7 @@ export const company = {
 } as const
 
 /** Opens a WhatsApp chat with the sales team, optionally with a pre-filled message. */
-export const whatsappLink = (message = 'Hello Sarga Bharath Industries, I would like to enquire about your products.') =>
+export const whatsappLink = (message = 'Hello Sarga Bharat Industries, I would like to enquire about your products.') =>
   `https://wa.me/${company.whatsapp.number}?text=${encodeURIComponent(message)}`
 
 export interface Credential {

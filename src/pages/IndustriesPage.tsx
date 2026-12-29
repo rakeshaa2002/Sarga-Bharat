@@ -83,7 +83,7 @@ export function IndustriesPage() {
               <m.li key={item.name} variants={staggerItem} className={i === 6 ? 'sm:col-span-2' : ''}>
                 <Link
                   to={item.to}
-                  className="group flex h-full flex-col rounded-lg border border-white/10 bg-white/[0.04] p-5 transition-[border-color,background-color,translate] duration-300 hover:-translate-y-1 hover:border-cyan-400/60 hover:bg-white/[0.08] sm:p-6"
+                  className="group flex h-full flex-col rounded-lg border border-white/10 bg-white/[0.04] p-5 transition-[border-color,background-color,translate] duration-300 hover:border-cyan-400/60 hover:bg-white/[0.08] sm:p-6"
                 >
                   <span className="text-sm font-bold text-cyan-400 tabular-nums">{String(i + 1).padStart(2, '0')}</span>
                   <span className="mt-3 block text-lg leading-snug font-bold text-white">{item.name}</span>

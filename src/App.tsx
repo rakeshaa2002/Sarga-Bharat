@@ -4,6 +4,7 @@ import { Footer } from './components/layout/Footer'
 import { Header } from './components/layout/Header'
 import { ScrollManager } from './components/layout/ScrollManager'
 import { Seo } from './components/layout/Seo'
+import { CallButton } from './components/ui/CallButton'
 import { WhatsAppButton } from './components/ui/WhatsAppButton'
 import { EnquiryProvider } from './context/EnquiryProvider'
 import { routes } from './lib/routes'
@@ -34,6 +35,7 @@ function Layout() {
             <Outlet />
           </main>
           <Footer />
+          <CallButton />
           <WhatsAppButton />
         </EnquiryProvider>
       </MotionConfig>
