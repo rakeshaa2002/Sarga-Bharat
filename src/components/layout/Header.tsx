@@ -89,8 +89,8 @@ function UtilityBar() {
             <MapPin aria-hidden="true" className="size-3.5 text-cyan-400" />
             <span>Office: {company.location}</span>
           </span>
-          <span aria-hidden="true" className="hidden h-3 w-px bg-white/20 lg:block" />
-          <span className="hidden text-steel-400 lg:inline">{company.strapline}</span>
+          <span aria-hidden="true" className="hidden h-3 w-px bg-white/20 xl:block" />
+          <span className="hidden text-steel-400 xl:inline">{company.strapline}</span>
         </div>
         <div className="flex items-center gap-5 text-xs">
           <a

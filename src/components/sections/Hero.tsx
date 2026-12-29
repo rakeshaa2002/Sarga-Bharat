@@ -12,6 +12,8 @@ import { BearingSpinner } from '../ui/BearingSpinner'
 import { BrandMark } from '../ui/BrandLogo'
 import { Button, ButtonLink } from '../ui/Button'
 import { Container } from '../ui/Container'
+import { Hero3D, HeroFloor } from '../ui/Hero3D'
+import { IndiaFlag } from '../ui/IndiaFlag'
 import { WhatsAppIcon } from '../ui/WhatsAppButton'
 
 const suggestions = [
@@ -65,21 +67,16 @@ export function Hero() {
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_75%_40%,rgb(45_184_234/0.18),transparent_60%)]" />
       </div>
 
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-y-0 right-0 z-0 hidden w-[62%] [background-image:linear-gradient(to_right,rgb(45_184_234/0.08)_1px,transparent_1px),linear-gradient(to_bottom,rgb(45_184_234/0.08)_1px,transparent_1px)] [background-size:32px_32px] [mask-image:linear-gradient(to_right,transparent,black_35%)] lg:block"
-      />
+      {/* 3D layer: grid floor running to the horizon and a wireframe bearing turning behind the drawing */}
+      <HeroFloor className="absolute inset-x-0 bottom-0 z-0 h-[52%]" />
+      <Hero3D className="absolute top-[25rem] right-[-5rem] z-0 scale-[0.6] opacity-70 sm:top-[22rem] sm:right-[-3rem] sm:scale-75 lg:opacity-100 lg:top-[44%] lg:right-[-1%] lg:scale-[1.3] xl:right-[1%]" />
       <Container className="relative z-10 grid items-center gap-12 pt-10 pb-16 sm:pt-14 lg:grid-cols-[minmax(0,1.12fr)_minmax(0,1fr)] lg:gap-12 lg:pt-14 lg:pb-20 xl:gap-16">
         <m.div variants={intro} initial="hidden" animate="show">
           <m.p
             variants={rise}
             className="inline-flex items-center gap-2.5 text-[13px] font-semibold tracking-wide text-steel-200"
           >
-            <span aria-hidden="true" className="flex h-3 w-4.5 flex-col overflow-hidden rounded-[2px] ring-1 ring-navy-900/10">
-              <span className="flex-1 bg-[#ff9933]" />
-              <span className="flex-1 bg-white" />
-              <span className="flex-1 bg-[#138808]" />
-            </span>
+            <IndiaFlag className="h-5 w-[30px] shrink-0 rounded-[2px] shadow-[0_0_0_1px_rgb(255_255_255/0.25)]" />
             Authorised Distributor · NBC Bearings
           </m.p>
 
