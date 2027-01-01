@@ -1,4 +1,4 @@
-import { Columns3, Download, List } from 'lucide-react'
+import { ChevronDown, Columns3, Download, List } from 'lucide-react'
 import { useState } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router'
 import { STAGES, formatDate, rupeesShort, today, type Lead, type Stage } from '../../../shared/crm'
@@ -72,11 +72,40 @@ export function Leads() {
         </div>
       )}
 
-      {!data ? <Pending error={error} retry={reload} /> : board ? <Board rows={data.rows} reload={reload} /> : <Table rows={data.rows} searching={Boolean(q) || stage !== 'open'} />}
+      {!data ? <Pending error={error} retry={reload} /> : board ? <Board rows={data.rows} reload={reload} /> : <Table rows={data.rows} searching={Boolean(q) || stage !== 'open'} reload={reload} />}
       {data?.more && <p className="mt-3 text-[13px] text-steel-600">Showing the newest 300. Search to find older leads.</p>}
       {params.has('add') && <LeadDialog onClose={() => put({ add: null })} onSaved={(l) => navigate(`/leads/${l.id}`)} />}
     </Page>
   )
+}
+
+/** Changing a lead's stage from the list or the board; a lost lead needs a reason first. */
+function useStageMoves(reload: () => void) {
+  const [moved, setMoved] = useState<Record<number, Stage>>({})
+  const [losing, setLosing] = useState<number | null>(null)
+  const stageOf = (l: Lead) => moved[l.id] ?? l.stage
+  const move = async (id: number, stage: Stage, lost_reason = '') => {
+    setMoved((m) => ({ ...m, [id]: stage }))
+    try {
+      await api('PATCH', `/leads/${id}`, { stage, lost_reason })
+      notify(`Moved to ${STAGES.find((s) => s.id === stage)?.label}`)
+      reload()
+    } catch (e) {
+      setMoved((m) => Object.fromEntries(Object.entries(m).filter(([key]) => Number(key) !== id)))
+      notify(asError(e).message, true)
+    }
+  }
+  const choose = (id: number, stage: Stage) => (stage === 'lost' ? setLosing(id) : move(id, stage))
+  const dialog = losing !== null && (
+    <LostDialog
+      onClose={() => setLosing(null)}
+      onConfirm={async (reason) => {
+        await move(losing, 'lost', reason)
+        setLosing(null)
+      }}
+    />
+  )
+  return { stageOf, choose, dialog }
 }
 
 function FollowUp({ date }: { date: string | null }) {
@@ -85,7 +114,8 @@ function FollowUp({ date }: { date: string | null }) {
   return <span className={date < on ? 'text-danger-700' : date === on ? 'font-semibold text-orange-700' : ''}>{date === on ? 'Today' : formatDate(date)}</span>
 }
 
-function Table({ rows, searching }: { rows: Lead[]; searching: boolean }) {
+function Table({ rows, searching, reload }: { rows: Lead[]; searching: boolean; reload: () => void }) {
+  const { stageOf, choose, dialog } = useStageMoves(reload)
   if (!rows.length)
     return (
       <div className="panel">
@@ -118,8 +148,24 @@ function Table({ rows, searching }: { rows: Lead[]; searching: boolean }) {
               <td className="td max-w-52 max-md:order-3 max-md:max-w-none max-md:p-0">
                 <span className="block truncate max-md:text-[13px]">{l.interest || '–'}</span>
               </td>
-              <td className="td max-md:p-0 max-md:text-right">
-                <StageState stage={l.stage} />
+              <td className="td py-1.5 max-md:p-0 max-md:text-right">
+                <div className="relative z-10 inline-flex h-8 items-center gap-1 rounded border border-transparent px-1.5 hover:border-steel-300 hover:bg-white has-focus-visible:border-blue-600 max-md:px-0 max-md:hover:border-transparent">
+                  <StageState stage={stageOf(l)} />
+                  <ChevronDown aria-hidden="true" className="size-3.5 text-steel-600" />
+                  <select
+                    value={stageOf(l)}
+                    onChange={(e) => choose(l.id, e.target.value as Stage)}
+                    aria-label={`Stage of ${l.company || l.name}`}
+                    title="Change the stage"
+                    className="absolute inset-0 size-full cursor-pointer opacity-0"
+                  >
+                    {STAGES.map((s) => (
+                      <option key={s.id} value={s.id}>
+                        {s.label}
+                      </option>
+                    ))}
+                  </select>
+                </div>
               </td>
               <td className="td whitespace-nowrap max-md:order-4 max-md:p-0 max-md:text-right max-md:text-[13px]">
                 <FollowUp date={l.follow_up} />
@@ -131,27 +177,15 @@ function Table({ rows, searching }: { rows: Lead[]; searching: boolean }) {
           ))}
         </tbody>
       </table>
+      {dialog}
     </div>
   )
 }
 
 /** The pipeline as columns. Cards can be dragged; on phones, and with a keyboard, the stage is changed on the lead's own page. */
 function Board({ rows, reload }: { rows: Lead[]; reload: () => void }) {
-  const [moved, setMoved] = useState<Record<number, Stage>>({})
   const [over, setOver] = useState<Stage | null>(null)
-  const [losing, setLosing] = useState<number | null>(null)
-  const stageOf = (l: Lead) => moved[l.id] ?? l.stage
-
-  const move = async (id: number, stage: Stage, lost_reason = '') => {
-    setMoved((m) => ({ ...m, [id]: stage }))
-    try {
-      await api('PATCH', `/leads/${id}`, { stage, lost_reason })
-      reload()
-    } catch (e) {
-      setMoved((m) => Object.fromEntries(Object.entries(m).filter(([key]) => Number(key) !== id)))
-      notify(asError(e).message, true)
-    }
-  }
+  const { stageOf, choose, dialog } = useStageMoves(reload)
   return (
     <>
       <div className="-mx-4 grid snap-x auto-cols-[minmax(230px,1fr)] grid-flow-col gap-3 overflow-x-auto px-4 pb-3 sm:mx-0 sm:px-0">
@@ -173,8 +207,7 @@ function Board({ rows, reload }: { rows: Lead[]; reload: () => void }) {
                 const id = Number(e.dataTransfer.getData('text/plain'))
                 const lead = rows.find((l) => l.id === id)
                 if (!lead || stageOf(lead) === s.id) return
-                if (s.id === 'lost') setLosing(id)
-                else move(id, s.id)
+                choose(id, s.id)
               }}
               className={`min-h-72 snap-start rounded p-2 transition-colors ${over === s.id ? 'bg-blue-50 ring-2 ring-blue-600 ring-inset' : 'bg-steel-100'}`}
             >
@@ -203,15 +236,7 @@ function Board({ rows, reload }: { rows: Lead[]; reload: () => void }) {
           )
         })}
       </div>
-      {losing !== null && (
-        <LostDialog
-          onClose={() => setLosing(null)}
-          onConfirm={async (reason) => {
-            await move(losing, 'lost', reason)
-            setLosing(null)
-          }}
-        />
-      )}
+      {dialog}
     </>
   )
 }
