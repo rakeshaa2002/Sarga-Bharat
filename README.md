@@ -91,7 +91,7 @@ part number list does not slow down the rest of the site. They are still pre-ren
 Categories and bearing types share the `/products/<id>` address space, so their ids must not clash.
 Addresses and page links are defined in `src/lib/routes.ts`; the routes in `src/App.tsx`.
 
-A floating WhatsApp button (bottom right) opens a chat with **+91 84314 66700** with a pre-filled greeting. A floating Call now button above it
+A floating WhatsApp button (bottom right) opens a chat with **+91 63623 81374** with a pre-filled greeting. A floating Call now button above it
 dials the same number.
 
 ```
@@ -178,7 +178,7 @@ message length. It shows inline errors, moves focus to the first invalid field, 
 readers. Every "Enquire" link pre-selects the matching product or service. In the part number finder, visitors add
 numbers and quantities to a quote list, then send it on WhatsApp or carry it into the form.
 
-**Submissions go to WhatsApp.** A valid submission opens a WhatsApp chat with +91 84314 66700 in a new tab, with
+**Submissions go to WhatsApp.** A valid submission opens a WhatsApp chat with +91 63623 81374 in a new tab, with
 every field already written into the message; the visitor presses Send in WhatsApp to deliver it. On phones this
 opens the WhatsApp app, on computers WhatsApp Web or the desktop app. If the browser blocks the new tab, the
 confirmation panel offers an "Open WhatsApp" button instead. The message format is set by `enquiryMessage()` in

@@ -296,7 +296,7 @@ export const pages: PageMeta[] = [
     path: routes.contact,
     title: 'Contact Sarga Bharat Industries, Bengaluru | Request a Quote on WhatsApp',
     description:
-      'Request a quote for bearings, timing belts, rack and pinion, guideways, cutting tools or CNC machining. Call or WhatsApp +91 84314 66700. Office on Tumkur Road, Nagasandra, Bengaluru 560073; supply across India.',
+      'Request a quote for bearings, timing belts, rack and pinion, guideways, cutting tools or CNC machining. Call or WhatsApp +91 63623 81374. Office on Tumkur Road, Nagasandra, Bengaluru 560073; supply across India.',
     keywords: ['bearing supplier contact Bengaluru', 'request a quote', 'Nagasandra', 'Tumkur Road', 'Peenya', ...brandKeywords],
     crumbs: [{ name: 'Contact', path: routes.contact }],
   },

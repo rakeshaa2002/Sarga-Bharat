@@ -189,7 +189,7 @@ export const DEFAULT_SETTINGS: Settings = {
   legal_name: 'E Ramanna',
   gstin: '29IJRPR9988G1ZN',
   address: 'No. 20/2, V Revanna Building, Tumkur Road, Renuka Devi Temple\nChikkabidrakallu, Nagasandra, Bengaluru 560073, Karnataka',
-  phone: '+91 84314 66700',
+  phone: '+91 63623 81374',
   email: 'sargabharatindustries@gmail.com',
   website: 'sargabharatindustries.com',
   state_code: '29',

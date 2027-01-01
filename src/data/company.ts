@@ -72,13 +72,13 @@ export const company = {
     certificateUrl: '/documents/gst-registration-certificate.pdf',
   },
   phone: {
-    display: '+91 84314 66700',
-    href: 'tel:+918431466700',
+    display: '+91 63623 81374',
+    href: 'tel:+916362381374',
   },
   whatsapp: {
-    display: '+91 84314 66700',
+    display: '+91 63623 81374',
     /** international format without "+" or spaces, as wa.me expects */
-    number: '918431466700',
+    number: '916362381374',
   },
 } as const
 
